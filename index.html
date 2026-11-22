@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>황재혁 · 영상 편집자 포트폴리오 | 난쟁이성현 채널 편집자 지원</title>
-<meta name="description" content="삼일고등학교 SBS 방송반 18기 기장 황재혁의 영상 편집 포트폴리오. 쇼츠·밈 컷편집부터 하이라이트 리캡, 스토리텔링 롱폼까지. 난쟁이성현 채널 편집자 지원." />
+<meta name="description" content="영상 편집자 황재혁의 포트폴리오. 쇼츠 컷편집부터 하이라이트 리캡, 2시간 라이브 멀티캠, 토킹헤드 자막, 모션 그래픽, 항공 촬영까지. 난쟁이성현 채널 편집자 지원." />
 <meta name="theme-color" content="#07080b" />
 <meta property="og:title" content="황재혁 · 영상 편집자 포트폴리오" />
 <meta property="og:description" content="쇼츠의 템포부터 롱폼의 서사까지 — 끝까지 책임지는 편집자. 난쟁이성현 채널 편집자 지원 포트폴리오." />
@@ -191,6 +191,18 @@
   .card:hover .meta .open{color:var(--lime)}
   .empty{display:none; padding:40px; text-align:center; color:var(--muted); border:1px dashed var(--line-2); border-radius:14px}
 
+  /* ---------- instagram reels ---------- */
+  .reels{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+  .reel{position:relative; display:flex; flex-direction:column; padding:22px 22px 18px; border:1px solid var(--line); border-radius:16px; background:linear-gradient(160deg,#131721,#0a0d12); transition:transform .3s, border-color .3s}
+  .reel:hover{transform:translateY(-3px); border-color:rgba(217,255,61,.34)}
+  .reel .rhead{display:flex; align-items:baseline; gap:8px}
+  .reel .rnum{font-size:clamp(28px,3.4vw,38px); font-weight:800; letter-spacing:-.04em; color:var(--lime); line-height:1.1; font-variant-numeric:tabular-nums}
+  .reel .rlbl{font-size:12px; color:var(--muted-2); font-weight:700; letter-spacing:.04em}
+  .reel h3{margin:10px 0 0; font-size:14.5px; line-height:1.5; font-weight:700; letter-spacing:-.02em; color:#eef1f6; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden}
+  .reel .rmeta{margin-top:auto; padding-top:12px; display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:11.5px; color:var(--muted-2); border-top:1px solid var(--line); font-variant-numeric:tabular-nums}
+  .reel:hover .rmeta .open{color:var(--lime)}
+  @media (max-width:900px){ .reels{grid-template-columns:1fr} }
+
   /* ---------- skills ---------- */
   .skills{display:grid; grid-template-columns:repeat(2,1fr); gap:18px}
   .skill{position:relative; padding:26px 26px 24px; border:1px solid var(--line); border-radius:16px; background:linear-gradient(160deg,#10141c,#0a0d12); overflow:hidden; transition:border-color .3s, transform .3s}
@@ -352,21 +364,21 @@
           <h1>황재혁<span class="mark">.</span></h1>
           <p class="tagline">쇼츠의 <em>템포</em>부터 롱폼의 <em>서사</em>까지 —<br>끝까지 책임지는 편집자.</p>
           <p class="hero-desc">
-            삼일고등학교 SBS 방송반 <b>18기 기장</b>으로 촬영·편집·음향·중계·조명을 총괄했습니다.
-            20초 안에 시선을 붙잡는 쇼츠, 5분을 버티게 만드는 리캡·다큐, 타이틀 모션 그래픽까지 같은 손으로 만듭니다.
+            쇼츠 컷편집부터 5분 리캡, 2시간 라이브 멀티캠 통편집, 토킹헤드 자막, 타이틀 모션 그래픽, 항공 촬영까지 한 사람이 끝까지 소화합니다.
+            채널에 올라간 롱폼 68편·쇼츠 72편 중 완성도 높은 14편을 대표작으로 골랐습니다.
           </p>
           <div class="chips" aria-label="핵심 스펙">
-            <span class="chip key"><i>소속</i>SBS 방송반 18기 기장</span>
+            <span class="chip key"><i>강점</i>쇼츠 · 롱폼 · 자막 · 모션</span>
             <span class="chip"><i>현재</i>고3 · 만 18세</span>
             <span class="chip"><i>병역</i>미필</span>
             <span class="chip"><i>일정</i>내년(2027) 성인 · 장기 협업 가능</span>
           </div>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#work">
-              대표 작업 12편 보기
+              대표 작업 17편 보기
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16.5l-6-6h12z"/></svg>
             </a>
-            <a class="btn btn-ghost" href="mailto:samil.h.s.sbs@gmail.com?subject=%5B%EB%82%9C%EC%9F%81%EC%9D%B4%EC%84%B1%ED%98%84%20%ED%8E%B8%EC%A7%91%EC%9E%90%20%EC%A7%80%EC%9B%90%5D%20%ED%99%A9%EC%9E%AC%ED%98%81">
+            <a class="btn btn-ghost" href="mailto:jaehyeok5510@naver.com?subject=%5B%EB%82%9C%EC%9F%81%EC%9D%B4%EC%84%B1%ED%98%84%20%ED%8E%B8%EC%A7%91%EC%9E%90%20%EC%A7%80%EC%9B%90%5D%20%ED%99%A9%EC%9E%AC%ED%98%81">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2z" opacity=".25"/><path d="M2.6 5.6L12 12.9l9.4-7.3.9 1.3L12 15 1.7 6.9z"/></svg>
               이메일로 연락
             </a>
@@ -412,10 +424,10 @@
 
       <!-- stats -->
       <div class="stats">
-        <div class="stat"><b>12<span>편</span></b><small>대표 작업 · YouTube 9편 + 개인 작업 3편</small></div>
-        <div class="stat"><b>6<span>,</span>219</b><small>채널 내 최고 조회수 (급식실 쇼츠)</small></div>
-        <div class="stat"><b>6<span>편</span></b><small>편집 크레딧 · 그중 4편 단독 편집</small></div>
-        <div class="stat"><b>4<span>:</span>58</b><small>최장 롱폼 편집 (해오름제 댄스경연)</small></div>
+        <div class="stat"><b>17<span>편</span></b><small>대표 작업 · YouTube 14편 + 개인 작업 3편</small></div>
+        <div class="stat"><b>309<span>만</span></b><small>채널 인스타 릴스 최고 재생</small></div>
+        <div class="stat"><b>10<span>편</span></b><small>편집 크레딧 · 그중 6편 단독 편집</small></div>
+        <div class="stat"><b>2<span>:</span>05:55</b><small>최장 롱폼 통편집 (해오름제 풀버전)</small></div>
       </div>
     </div>
   </section>
@@ -427,39 +439,40 @@
         <div>
           <span class="sec-kicker">Selected Work</span>
           <h2 class="sec-title">쇼츠부터 롱폼, 개인 작업까지 — 지금 채널에 필요한 것부터.</h2>
-          <p class="sec-sub">삼일고등학교 SBS 방송반 채널에 실제 업로드된 9편과, 채널에 올리지 않은 개인 작업 3편을 골랐습니다. 카드를 누르면 바로 재생됩니다.</p>
+          <p class="sec-sub">학교 공식 유튜브 채널에 실제 업로드된 14편과, 채널에 올리지 않은 개인 작업 3편을 골랐습니다. 쇼츠 3편 · 하이라이트 4편 · 공연 무대 3편 · 스토리와 특강 4편. 카드를 누르면 바로 재생됩니다.</p>
         </div>
-        <p class="sec-note">조회수·재생시간·업로드일은 YouTube Studio 확인값 기준입니다.</p>
+        <p class="sec-note">조회수·재생시간·업로드일은 2026-11-22 YouTube 확인값 기준입니다.</p>
       </div>
 
       <div class="tabs" role="tablist" aria-label="작업 카테고리 필터">
-        <button class="tab active" role="tab" aria-selected="true" data-filter="all">전체 <i>12</i></button>
-        <button class="tab" role="tab" aria-selected="false" data-filter="shorts">쇼츠 · 밈 <i>4</i></button>
-        <button class="tab" role="tab" aria-selected="false" data-filter="recap">하이라이트 · 리캡 <i>3</i></button>
-        <button class="tab" role="tab" aria-selected="false" data-filter="story">특강 · 스토리 <i>2</i></button>
+        <button class="tab active" role="tab" aria-selected="true" data-filter="all">전체 <i>17</i></button>
+        <button class="tab" role="tab" aria-selected="false" data-filter="shorts">쇼츠 · 현장 <i>3</i></button>
+        <button class="tab" role="tab" aria-selected="false" data-filter="recap">하이라이트 · 리캡 <i>4</i></button>
+        <button class="tab" role="tab" aria-selected="false" data-filter="stage">공연 · 무대 <i>3</i></button>
+        <button class="tab" role="tab" aria-selected="false" data-filter="story">스토리 · 특강 <i>4</i></button>
         <button class="tab" role="tab" aria-selected="false" data-filter="personal">개인 · 특집 <i>3</i></button>
       </div>
 
       <div class="grid" id="grid">
 
-        <!-- 1 -->
+        <!-- 1 · 쇼츠 -->
         <article class="card" data-cat="shorts" data-video="mS1srviOUmQ" data-title="삼일고등학교에 학생이라면 누구나 이용가능한 급식실이 있다고요?" tabindex="0" role="button" aria-label="영상 재생: 삼일고등학교에 학생이라면 누구나 이용가능한 급식실이 있다고요?">
           <div class="thumb vertical">
             <div class="bgclip"><img class="bg" src="https://i.ytimg.com/vi/mS1srviOUmQ/hqdefault.jpg" alt="" loading="lazy"></div>
             <img class="cover" src="https://i.ytimg.com/vi/mS1srviOUmQ/hqdefault.jpg" alt="급식실 쇼츠 썸네일" loading="lazy">
-            <div class="tag-row"><span class="tg lime">9:16 쇼츠</span><span class="tg ghost">최고 조회수</span></div>
+            <div class="tag-row"><span class="tg lime">9:16 쇼츠</span><span class="tg ghost">쇼츠 최고 조회수</span></div>
             <span class="dur">0:20</span>
             <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></svg></span>
           </div>
           <div class="card-body">
-            <div class="card-top"><span class="cat">쇼츠 · 밈</span><span class="credit soft">채널 최고 조회수</span></div>
+            <div class="card-top"><span class="cat">쇼츠 · 현장</span><span class="credit soft">쇼츠 최고 조회수</span></div>
             <h3>삼일고등학교에 학생이라면 누구나 이용가능한 급식실이 있다고요?</h3>
-            <p class="point">후킹 타이틀과 20초 압축 전개로 채널 내 최고 조회수를 기록한 쇼츠. 한 문장으로 궁금증을 만들고 바로 답을 보여주는 구성.</p>
+            <p class="point">후킹 타이틀과 20초 압축 전개로 쇼츠 최고 조회수를 기록한 편. 한 문장으로 궁금증을 만들고 바로 답을 보여주는 구성.</p>
             <div class="meta"><span class="views">조회수 6,219</span><span>2026.03.24</span><span class="open">재생 ▸</span></div>
           </div>
         </article>
 
-        <!-- 2 -->
+        <!-- 2 · 쇼츠 -->
         <article class="card" data-cat="shorts" data-video="cfaJy8O9iRs" data-title="내 골반이 멈추지 않아서 일까..? 무대를 찢어버렸다 🤩🤩" tabindex="0" role="button" aria-label="영상 재생: 내 골반이 멈추지 않아서 일까..? 무대를 찢어버렸다">
           <div class="thumb vertical">
             <div class="bgclip"><img class="bg" src="https://i.ytimg.com/vi/cfaJy8O9iRs/hqdefault.jpg" alt="" loading="lazy"></div>
@@ -469,48 +482,31 @@
             <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></svg></span>
           </div>
           <div class="card-body">
-            <div class="card-top"><span class="cat">쇼츠 · 밈</span></div>
+            <div class="card-top"><span class="cat">쇼츠 · 현장</span></div>
             <h3>내 골반이 멈추지 않아서 일까..? 무대를 찢어버렸다 🤩🤩</h3>
             <p class="point">짧은 밈 타이틀과 비트에 맞춘 리듬감 있는 컷편집. 19초 안에 무대의 에너지를 그대로 전달하는 템포.</p>
-            <div class="meta"><span class="views">조회수 3,828</span><span>2025.10.26</span><span class="open">재생 ▸</span></div>
+            <div class="meta"><span class="views">조회수 3,828</span><span>2025.10.25</span><span class="open">재생 ▸</span></div>
           </div>
         </article>
 
-        <!-- 3 -->
-        <article class="card" data-cat="shorts" data-video="XM0jQM4X5d0" data-title="🎉 2025 해오름제 복면가왕 ㅣ사전이벤트 안내 🎤" tabindex="0" role="button" aria-label="영상 재생: 2025 해오름제 복면가왕 사전이벤트 안내">
+        <!-- 3 · 쇼츠 -->
+        <article class="card" data-cat="shorts" data-video="7PML8JFaN50" data-title="[경기도 교육청 X 삼일고등학교] 경기 미래교육의 중심 임태희 교육감, 삼일고등학교에 방문하다!" tabindex="0" role="button" aria-label="영상 재생: 임태희 교육감 삼일고등학교 방문 현장">
           <div class="thumb vertical">
-            <div class="bgclip"><img class="bg" src="https://i.ytimg.com/vi/XM0jQM4X5d0/hqdefault.jpg" alt="" loading="lazy"></div>
-            <img class="cover" src="https://i.ytimg.com/vi/XM0jQM4X5d0/hqdefault.jpg" alt="복면가왕 사전이벤트 쇼츠 썸네일" loading="lazy">
-            <div class="tag-row"><span class="tg lime">9:16 쇼츠</span><span class="tg">편집 단독</span></div>
-            <span class="dur">0:43</span>
+            <div class="bgclip"><img class="bg" src="https://i.ytimg.com/vi/7PML8JFaN50/hqdefault.jpg" alt="" loading="lazy"></div>
+            <img class="cover" src="https://i.ytimg.com/vi/7PML8JFaN50/hqdefault.jpg" alt="임태희 교육감 방문 쇼츠 썸네일" loading="lazy">
+            <div class="tag-row"><span class="tg lime">9:16 쇼츠</span><span class="tg ghost">현장 취재</span></div>
+            <span class="dur">0:58</span>
             <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></svg></span>
           </div>
           <div class="card-body">
-            <div class="card-top"><span class="cat">쇼츠 · 밈</span><span class="credit">편집 · 황재혁</span></div>
-            <h3>🎉 2025 해오름제 복면가왕 ㅣ사전이벤트 안내 🎤</h3>
-            <p class="point">예능 포맷 패러디로 참여를 유도하는 구성. 자막 템포와 리듬으로 43초 내내 긴장을 놓지 않게 만든 이벤트 숏폼.</p>
-            <div class="meta"><span class="views">조회수 1,583</span><span>2025.12.14</span><span class="open">재생 ▸</span></div>
+            <div class="card-top"><span class="cat">쇼츠 · 현장</span><span class="credit soft">기관 협업</span></div>
+            <h3>[경기도 교육청 X 삼일고등학교] 경기 미래교육의 중심 임태희 교육감, 삼일고등학교에 방문하다!</h3>
+            <p class="point">경기도교육청과 함께 만든 현장 취재 쇼츠. 방문 동선과 교육 현장의 핵심 장면을 1분 안에 압축해, 기관 채널에서도 함께 쓴 영상입니다.</p>
+            <div class="meta"><span class="views">조회수 1,509</span><span>2025.04.14</span><span class="open">재생 ▸</span></div>
           </div>
         </article>
 
-        <!-- 4 -->
-        <article class="card" data-cat="shorts" data-video="TE2pFK7fGS4" data-title="방송반 메기남ㅣ2026학년도 삼일고등학교 방송반 20기 신규부원 모집" tabindex="0" role="button" aria-label="영상 재생: 방송반 메기남 2026학년도 방송반 20기 신규부원 모집">
-          <div class="thumb vertical">
-            <div class="bgclip"><img class="bg" src="https://i.ytimg.com/vi/TE2pFK7fGS4/hqdefault.jpg" alt="" loading="lazy"></div>
-            <img class="cover" src="https://i.ytimg.com/vi/TE2pFK7fGS4/hqdefault.jpg" alt="방송반 메기남 모집 쇼츠 썸네일" loading="lazy">
-            <div class="tag-row"><span class="tg lime">9:16 쇼츠</span><span class="tg ghost">홍보 숏폼</span></div>
-            <span class="dur">0:17</span>
-            <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></svg></span>
-          </div>
-          <div class="card-body">
-            <div class="card-top"><span class="cat">쇼츠 · 밈</span></div>
-            <h3>방송반 메기남ㅣ2026학년도 삼일고등학교 방송반 20기 신규부원 모집</h3>
-            <p class="point">연애 예능 '메기남' 밈 패러디로 만든 17초 홍보 숏폼. 딱딱한 모집 공고를 밈 문법으로 바꿔 끝까지 보게 만드는 연출.</p>
-            <div class="meta"><span class="views">조회수 66</span><span>2026.03.09</span><span class="open">재생 ▸</span></div>
-          </div>
-        </article>
-
-        <!-- 5 -->
+        <!-- 4 · 하이라이트 -->
         <article class="card" data-cat="recap" data-video="j2CJlax3fWU" data-embed="blocked" data-title="[2025 삼일고 졸업식] 삼일고와 함께했던 3년의 추억들 .." tabindex="0" role="button" aria-label="영상 재생: 2025 삼일고 졸업식, 삼일고와 함께했던 3년의 추억들">
           <div class="thumb">
             <img class="cover" src="https://i.ytimg.com/vi/j2CJlax3fWU/hqdefault.jpg" alt="2025 삼일고 졸업식 영상 썸네일" loading="lazy">
@@ -522,11 +518,11 @@
             <div class="card-top"><span class="cat">하이라이트 · 리캡</span><span class="credit">편집 · 황재혁</span></div>
             <h3>[2025 삼일고 졸업식] 삼일고와 함께했던 3년의 추억들 ..</h3>
             <p class="point">감성 스토리텔링으로 4분 40초를 끌고 가는 롱폼. 인터뷰와 현장음, 음악을 얹어 3년의 시간을 한 편으로 정리했습니다.</p>
-            <div class="meta"><span class="views">조회수 912</span><span>2026.01.09</span><span class="open">재생 ▸</span></div>
+            <div class="meta"><span class="views">조회수 912</span><span>2026.01.08</span><span class="open">재생 ▸</span></div>
           </div>
         </article>
 
-        <!-- 6 -->
+        <!-- 5 · 하이라이트 -->
         <article class="card" data-cat="recap" data-video="ql8LEDBkz68" data-embed="blocked" data-title="[2026 스포츠 페스티벌] 청춘의 한 장면이었던 스포츠 페스티벌, 그 열기를 다시 느껴보자 🔥🔥" tabindex="0" role="button" aria-label="영상 재생: 2026 스포츠 페스티벌 하이라이트">
           <div class="thumb">
             <img class="cover" src="https://i.ytimg.com/vi/ql8LEDBkz68/hqdefault.jpg" alt="2026 스포츠 페스티벌 영상 썸네일" loading="lazy">
@@ -542,39 +538,7 @@
           </div>
         </article>
 
-        <!-- 7 -->
-        <article class="card" data-cat="story" data-video="M42o-UnG6VU" data-title="[중식마녀 이문정 셰프 X 삼일고등학교] 삼일고등학교 외식경영과 중식 조리특강" tabindex="0" role="button" aria-label="영상 재생: 중식마녀 이문정 셰프 중식 조리특강">
-          <div class="thumb">
-            <img class="cover" src="https://i.ytimg.com/vi/M42o-UnG6VU/hqdefault.jpg" alt="이문정 셰프 중식 조리특강 영상 썸네일" loading="lazy">
-            <div class="tag-row"><span class="tg">16:9 롱폼</span><span class="tg lime">편집 단독</span><span class="tg ghost">일부공개</span></div>
-            <span class="dur">3:00</span>
-            <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></svg></span>
-          </div>
-          <div class="card-body">
-            <div class="card-top"><span class="cat">특강 · 스토리</span><span class="credit">편집 · 황재혁</span></div>
-            <h3>[중식마녀 이문정 셰프 X 삼일고등학교] 삼일고등학교 외식경영과 중식 조리특강</h3>
-            <p class="point">외부 셰프 출연 특강의 핵심만 남긴 3분 정보 전달 편집. 긴 강의를 지루하지 않게 정리하는 구성과 깔끔한 자막 처리.</p>
-            <div class="meta"><span class="views">일부공개</span><span>2026.06.18</span><span class="open">재생 ▸</span></div>
-          </div>
-        </article>
-
-        <!-- 8 -->
-        <article class="card" data-cat="story" data-video="LT-ey4jxSWE" data-embed="blocked" data-title="[기억] : 4383일의 기록, 멈춰진 시간 속에서 우리가 찾은 의미" tabindex="0" role="button" aria-label="영상 재생: 기억, 4383일의 기록">
-          <div class="thumb">
-            <img class="cover" src="https://i.ytimg.com/vi/LT-ey4jxSWE/hqdefault.jpg" alt="4383일의 기록 영상 썸네일" loading="lazy">
-            <div class="tag-row"><span class="tg">16:9 롱폼</span><span class="tg">편집 · 공동</span></div>
-            <span class="dur">3:59</span>
-            <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></svg></span>
-          </div>
-          <div class="card-body">
-            <div class="card-top"><span class="cat">특강 · 스토리</span><span class="credit soft">편집 · 남정운·황재혁</span></div>
-            <h3>[기억] : 4383일의 기록, 멈춰진 시간 속에서 우리가 찾은 의미</h3>
-            <p class="point">진중한 다큐·내러티브 톤 조절. 느린 호흡과 여백을 의도적으로 두고, 감정의 고저를 편집으로 설계한 작품입니다.</p>
-            <div class="meta"><span class="views">조회수 117</span><span>2026.04.16</span><span class="open">재생 ▸</span></div>
-          </div>
-        </article>
-
-        <!-- 9 -->
+        <!-- 6 · 하이라이트 -->
         <article class="card" data-cat="recap" data-video="pJrd1n-YUJQ" data-embed="blocked" data-title="[2025 삼일고 해오름제] 스트릿 삼일 파이터 (댄스경연대회) 1등 무대" tabindex="0" role="button" aria-label="영상 재생: 2025 해오름제 스트릿 삼일 파이터 1등 무대">
           <div class="thumb">
             <img class="cover" src="https://i.ytimg.com/vi/pJrd1n-YUJQ/hqdefault.jpg" alt="스트릿 삼일 파이터 댄스경연 영상 썸네일" loading="lazy">
@@ -590,7 +554,135 @@
           </div>
         </article>
 
-        <!-- 10 -->
+        <!-- 7 · 하이라이트 (풀버전) -->
+        <article class="card" data-cat="recap" data-video="8fcfdZZKW_8" data-title="[2025 삼일고 해오름제] 여기가 삼일고야? 체조야? 삼일고 해오름제 풀버전 Full ver." tabindex="0" role="button" aria-label="영상 재생: 2025 해오름제 풀버전">
+          <div class="thumb">
+            <img class="cover" src="https://i.ytimg.com/vi/8fcfdZZKW_8/hqdefault.jpg" alt="2025 해오름제 풀버전 썸네일" loading="lazy">
+            <div class="tag-row"><span class="tg">16:9 롱폼</span><span class="tg lime">편집 단독</span><span class="tg ghost">2시간 통편집</span></div>
+            <span class="dur">2:05:55</span>
+            <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></svg></span>
+          </div>
+          <div class="card-body">
+            <div class="card-top"><span class="cat">하이라이트 · 리캡</span><span class="credit">편집 · 황재혁</span></div>
+            <h3>[2025 삼일고 해오름제] 여기가 삼일고야? 체조야? 삼일고 해오름제 풀버전 Full ver.</h3>
+            <p class="point">축제 하루를 2시간 분량으로 통편집한 본편. 무대 단위로 흐름을 끊고 중계 카메라를 전환하며, 현장음과 자막 위치를 끝까지 일관되게 유지했습니다.</p>
+            <div class="meta"><span class="views">조회수 1,000</span><span>2026.01.06</span><span class="open">재생 ▸</span></div>
+          </div>
+        </article>
+
+        <!-- 8 · 공연 -->
+        <article class="card" data-cat="stage" data-video="mzQOWl7XWkw" data-title="[2025 삼일고 해오름제] 댄스 동아리 (워너비) 무대" tabindex="0" role="button" aria-label="영상 재생: 2025 해오름제 댄스 동아리 워너비 무대">
+          <div class="thumb">
+            <img class="cover" src="https://i.ytimg.com/vi/mzQOWl7XWkw/hqdefault.jpg" alt="해오름제 댄스 동아리 워너비 무대 썸네일" loading="lazy">
+            <div class="tag-row"><span class="tg">16:9 롱폼</span><span class="tg lime">편집 단독</span></div>
+            <span class="dur">7:26</span>
+            <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></svg></span>
+          </div>
+          <div class="card-body">
+            <div class="card-top"><span class="cat">공연 · 무대</span><span class="credit">편집 · 황재혁</span></div>
+            <h3>[2025 삼일고 해오름제] 댄스 동아리 (워너비) 무대</h3>
+            <p class="point">7분 남짓한 댄스 무대를 곡 단위로 끊어 리듬을 살린 편집. 무대 전체 샷과 클로즈업을 번갈아 붙여 안무의 흐름이 끊기지 않게 했습니다.</p>
+            <div class="meta"><span class="views">조회수 431</span><span>2026.01.06</span><span class="open">재생 ▸</span></div>
+          </div>
+        </article>
+
+        <!-- 9 · 공연 -->
+        <article class="card" data-cat="stage" data-video="EporwEvJw0A" data-title="[2025 라온마당] 5월은 축제의 달! 대학축제 뺨치는 삼일고 동아리 공연💡" tabindex="0" role="button" aria-label="영상 재생: 2025 라온마당 5월 동아리 공연">
+          <div class="thumb">
+            <img class="cover" src="https://i.ytimg.com/vi/EporwEvJw0A/hqdefault.jpg" alt="라온마당 동아리 공연 썸네일" loading="lazy">
+            <div class="tag-row"><span class="tg">16:9 롱폼</span><span class="tg">편집 · 공동</span></div>
+            <span class="dur">7:36</span>
+            <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></svg></span>
+          </div>
+          <div class="card-body">
+            <div class="card-top"><span class="cat">공연 · 무대</span><span class="credit soft">편집 · 정윤선·황재혁</span></div>
+            <h3>[2025 라온마당] 5월은 축제의 달! 대학축제 뺨치는 삼일고 동아리 공연💡</h3>
+            <p class="point">여러 동아리 공연을 한 편으로 묶은 7분 하이라이트. 무대별 호흡을 살리면서 관객 반응 컷을 사이에 넣어 현장 분위기를 살렸습니다.</p>
+            <div class="meta"><span class="views">조회수 865</span><span>2025.05.29</span><span class="open">재생 ▸</span></div>
+          </div>
+        </article>
+
+        <!-- 10 · 공연 (첫눈) -->
+        <article class="card" data-cat="stage" data-video="ru58DoMHgIg" data-title="EXO - ❄ 첫 눈 ❄ (covered by. 스위프 of 삼일고)" tabindex="0" role="button" aria-label="영상 재생: EXO 첫 눈 커버 by 스위프">
+          <div class="thumb">
+            <img class="cover" src="https://i.ytimg.com/vi/ru58DoMHgIg/hqdefault.jpg" alt="첫눈 커버 영상 썸네일" loading="lazy">
+            <div class="tag-row"><span class="tg">뮤직 커버</span><span class="tg lime">채널 최고 조회수</span></div>
+            <span class="dur">1:07</span>
+            <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></svg></span>
+          </div>
+          <div class="card-body">
+            <div class="card-top"><span class="cat">공연 · 무대</span><span class="credit soft">채널 최고 조회수 9,400</span></div>
+            <h3>EXO - ❄ 첫 눈 ❄ (covered by. 스위프 of 삼일고)</h3>
+            <p class="point">밴드 '스위프'의 겨울 커버 무대. 곡의 호흡에 맞춰 컷 길이를 늘였다 줄이며, 연주와 보컬의 현장음 레벨을 곡 전체에서 일정하게 잡았습니다.</p>
+            <div class="meta"><span class="views">조회수 9,400</span><span>2024.11.25</span><span class="open">재생 ▸</span></div>
+          </div>
+        </article>
+
+        <!-- 11 · 스토리 -->
+        <article class="card" data-cat="story" data-video="LT-ey4jxSWE" data-embed="blocked" data-title="[기억] : 4383일의 기록, 멈춰진 시간 속에서 우리가 찾은 의미" tabindex="0" role="button" aria-label="영상 재생: 기억, 4383일의 기록">
+          <div class="thumb">
+            <img class="cover" src="https://i.ytimg.com/vi/LT-ey4jxSWE/hqdefault.jpg" alt="4383일의 기록 영상 썸네일" loading="lazy">
+            <div class="tag-row"><span class="tg">16:9 롱폼</span><span class="tg">편집 · 공동</span></div>
+            <span class="dur">3:59</span>
+            <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></svg></span>
+          </div>
+          <div class="card-body">
+            <div class="card-top"><span class="cat">스토리 · 특강</span><span class="credit soft">편집 · 남정운·황재혁</span></div>
+            <h3>[기억] : 4383일의 기록, 멈춰진 시간 속에서 우리가 찾은 의미</h3>
+            <p class="point">진중한 다큐·내러티브 톤 조절. 느린 호흡과 여백을 의도적으로 두고, 감정의 고저를 편집으로 설계한 작품입니다.</p>
+            <div class="meta"><span class="views">조회수 117</span><span>2026.04.15</span><span class="open">재생 ▸</span></div>
+          </div>
+        </article>
+
+        <!-- 12 · 스토리 (졸업영상) -->
+        <article class="card" data-cat="story" data-video="7vZ4i1_3JrU" data-title="[2025 삼일고 졸업식] 2023~2025 3년간의 우리가 함께 했던 추억들.. 한 페이지가 될 수 있게 (졸업영상)" tabindex="0" role="button" aria-label="영상 재생: 졸업영상 한 페이지가 될 수 있게">
+          <div class="thumb">
+            <img class="cover" src="https://i.ytimg.com/vi/7vZ4i1_3JrU/hqdefault.jpg" alt="졸업영상 한 페이지가 될 수 있게 썸네일" loading="lazy">
+            <div class="tag-row"><span class="tg">16:9 롱폼</span><span class="tg lime">편집 단독</span><span class="tg ghost">졸업영상</span></div>
+            <span class="dur">7:11</span>
+            <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></svg></span>
+          </div>
+          <div class="card-body">
+            <div class="card-top"><span class="cat">스토리 · 특강</span><span class="credit">편집 · 황재혁</span></div>
+            <h3>[2025 삼일고 졸업식] 2023~2025 3년간의 우리가 함께 했던 추억들.. 한 페이지가 될 수 있게 (졸업영상)</h3>
+            <p class="point">3년치 기록 사진과 영상을 한 곡의 가사에 맞춰 배치한 졸업영상. 비트와 가사 타이밍에 컷을 맞추고, 후반부로 갈수록 인터뷰를 길게 두어 감정을 쌓았습니다.</p>
+            <div class="meta"><span class="views">조회수 620</span><span>2026.01.08</span><span class="open">재생 ▸</span></div>
+          </div>
+        </article>
+
+        <!-- 13 · 스토리 (중식마녀) -->
+        <article class="card" data-cat="story" data-video="M42o-UnG6VU" data-title="[중식마녀 이문정 셰프 X 삼일고등학교] 삼일고등학교 외식경영과 중식 조리특강" tabindex="0" role="button" aria-label="영상 재생: 중식마녀 이문정 셰프 중식 조리특강">
+          <div class="thumb">
+            <img class="cover" src="https://i.ytimg.com/vi/M42o-UnG6VU/hqdefault.jpg" alt="이문정 셰프 중식 조리특강 영상 썸네일" loading="lazy">
+            <div class="tag-row"><span class="tg">16:9 롱폼</span><span class="tg lime">편집 단독</span><span class="tg ghost">일부공개</span></div>
+            <span class="dur">3:00</span>
+            <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></svg></span>
+          </div>
+          <div class="card-body">
+            <div class="card-top"><span class="cat">스토리 · 특강</span><span class="credit">편집 · 황재혁</span></div>
+            <h3>[중식마녀 이문정 셰프 X 삼일고등학교] 삼일고등학교 외식경영과 중식 조리특강</h3>
+            <p class="point">외부 셰프 출연 특강의 핵심만 남긴 3분 정보 전달 편집. 긴 강의를 지루하지 않게 정리하는 구성과 깔끔한 자막 처리.</p>
+            <div class="meta"><span class="views">일부공개</span><span>2026.06.18</span><span class="open">재생 ▸</span></div>
+          </div>
+        </article>
+
+        <!-- 14 · 스토리 (JP모간 특강) -->
+        <article class="card" data-cat="story" data-video="zEq_GbV_d0w" data-title="삼일인을 바꾸는 시간 15분ㅣ박태진 JP모간 부회장님" tabindex="0" role="button" aria-label="영상 재생: 박태진 JP모간 부회장 특강">
+          <div class="thumb">
+            <img class="cover" src="https://i.ytimg.com/vi/zEq_GbV_d0w/hqdefault.jpg" alt="JP모간 박태진 부회장 특강 썸네일" loading="lazy">
+            <div class="tag-row"><span class="tg">16:9 롱폼</span><span class="tg">편집 · 공동</span><span class="tg ghost">강연</span></div>
+            <span class="dur">11:10</span>
+            <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></svg></span>
+          </div>
+          <div class="card-body">
+            <div class="card-top"><span class="cat">스토리 · 특강</span><span class="credit soft">편집 · 조유진·황재혁</span></div>
+            <h3>삼일인을 바꾸는 시간 15분ㅣ박태진 JP모간 부회장님</h3>
+            <p class="point">11분 강연을 발표 흐름대로 정리한 편집. 발표 자료 화면과 강연자 컷을 적절히 섞고, 키워드 자막으로 긴 호흡에서도 놓치는 지점을 줄였습니다.</p>
+            <div class="meta"><span class="views">조회수 106</span><span>2025.11.30</span><span class="open">재생 ▸</span></div>
+          </div>
+        </article>
+
+        <!-- 15 · 개인 -->
         <article class="card" data-cat="personal" data-provider="drive" data-video="11aIykpx7yDN7gBnl3kBiQxtpDqyKMXbm" data-title="뉴미디어 영상 편집 · '동장대' 타이틀 모션 그래픽" tabindex="0" role="button" aria-label="영상 재생: 뉴미디어 영상 편집, 동장대 타이틀 모션 그래픽">
           <div class="thumb">
             <div class="fallback"><div class="fb-in"><span class="fb-ic"><svg viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></svg></span><span class="fb-t">GOOGLE DRIVE</span><span class="fb-s">영상 미리보기</span></div></div>
@@ -606,7 +698,7 @@
           </div>
         </article>
 
-        <!-- 11 -->
+        <!-- 16 · 개인 -->
         <article class="card" data-cat="personal" data-provider="drive" data-video="1aCY9Z_6CWGI6VvE0VNbvdHgLWgdBLcxz" data-title="드론(무인기) 항공 촬영 및 편집" tabindex="0" role="button" aria-label="영상 재생: 드론 무인기 항공 촬영 및 편집">
           <div class="thumb">
             <div class="fallback"><div class="fb-in"><span class="fb-ic"><svg viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></svg></span><span class="fb-t">GOOGLE DRIVE</span><span class="fb-s">영상 미리보기</span></div></div>
@@ -622,7 +714,7 @@
           </div>
         </article>
 
-        <!-- 12 -->
+        <!-- 17 · 개인 -->
         <article class="card" data-cat="personal" data-provider="drive" data-video="1PZMdAKsPplPJK4oPOOXs2LzdfEZOvssk" data-title="스마일 스피치 대회 홍보영상 편집본" tabindex="0" role="button" aria-label="영상 재생: 스마일 스피치 대회 홍보영상 편집본">
           <div class="thumb">
             <div class="fallback"><div class="fb-in"><span class="fb-ic"><svg viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></svg></span><span class="fb-t">GOOGLE DRIVE</span><span class="fb-s">영상 미리보기</span></div></div>
@@ -643,6 +735,37 @@
     </div>
   </section>
 
+  <!-- ================= INSTAGRAM ================= -->
+  <section class="sec" id="reels">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="sec-kicker">Instagram Reels</span>
+          <h2 class="sec-title">숏폼이 터지는 채널 — 인스타그램에서도 같은 숫자.</h2>
+          <p class="sec-sub">삼일고등학교 방송 계정(@samil_sbs) 릴스 중 재생 수 상위작입니다. 재생 수·좋아요는 2026-11-22 Instagram 공개 표시값입니다.</p>
+        </div>
+        <p class="sec-note">릴스는 채널 계정에서 팀으로 운영한 작업이며, 영상별 편집 크레딧은 채널 설명란 기준입니다.</p>
+      </div>
+      <div class="reels">
+        <a class="reel" href="https://www.instagram.com/samil_sbs/reel/DIVD3GAzt91/" target="_blank" rel="noopener">
+          <span class="rhead"><span class="rnum">309.2만</span><span class="rlbl">재생</span></span>
+          <h3>🔥 이 벌스... 그대로 감정 실려버림ㅣ4월 라온마당 삼일노래방</h3>
+          <div class="rmeta"><span>2025.04.11</span><span>좋아요 10.8만</span><span class="open">Instagram ▸</span></div>
+        </a>
+        <a class="reel" href="https://www.instagram.com/samil_sbs/reel/DVhkTxNlIlb/" target="_blank" rel="noopener">
+          <span class="rhead"><span class="rnum">9.3만</span><span class="rlbl">재생</span></span>
+          <h3>신입생 맞이 스위프의 버스킹 🎸ㅣMartin Smith - 봄 그리고 너 (coverd by. Swip)</h3>
+          <div class="rmeta"><span>2026.03.06</span><span>좋아요 1.6천</span><span class="open">Instagram ▸</span></div>
+        </a>
+        <a class="reel" href="https://www.instagram.com/samil_sbs/reel/Daeg3zwhKR_/" target="_blank" rel="noopener">
+          <span class="rhead"><span class="rnum">2만</span><span class="rlbl">재생</span></span>
+          <h3>미래를 잇다, 삼일에 있다!✨ㅣ2026학년도 1학기 삼일고등학교 학과체험 프리뷰 🎬</h3>
+          <div class="rmeta"><span>2026.07.06</span><span>좋아요 181</span><span class="open">Instagram ▸</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= SKILLS ================= -->
   <section class="sec" id="skills">
     <div class="wrap">
@@ -659,25 +782,25 @@
           <span class="num">01</span>
           <h3>빠른 컷편집 · 쇼츠 템포</h3>
           <p>0:20 안에 후킹 → 전개 → 반전을 넣는 호흡. 첫 3초에 궁금증을 만들고, 군더더기 없는 컷으로 끝까지 붙잡아 두는 편집을 합니다.</p>
-          <span class="ev">근거 · <b>급식실 쇼츠</b> 조회수 6,219 · <b>메기남</b> 0:17</span>
+          <span class="ev">근거 · <b>급식실 쇼츠</b> 6,219 · <b>골반 쇼츠</b> 3,828</span>
         </div>
         <div class="skill">
           <span class="num">02</span>
-          <h3>예능 자막 · 밈 감각</h3>
-          <p>복면가왕·메기남 같은 포맷을 빌려 우리 이야기로 바꾸는 패러디 감각. 자막 타이밍과 폰트, 효과음까지 트렌드에 맞춰 직접 디자인합니다.</p>
-          <span class="ev">근거 · <b>복면가왕 사전이벤트</b> · <b>방송반 메기남</b></span>
+          <h3>토킹헤드 자막 · 인터뷰 정리</h3>
+          <p>인터뷰·강연·홍보영상의 말을 자막으로 정리합니다. 라운드 박스 자막과 키워드 강조, 말의 리듬에 맞춘 타이밍까지 직접 디자인해 긴 호흡에서도 놓치는 지점을 줄입니다.</p>
+          <span class="ev">근거 · <b>스마일 스피치 홍보영상</b> · <b>JP모간 특강</b> 11:10 · <b>중식마녀 특강</b></span>
         </div>
         <div class="skill">
           <span class="num">03</span>
           <h3>다중 카메라 · 음향 밸런싱</h3>
-          <p>여러 대의 촬영본을 교차 편집하고, 현장음·마이크 소리·음악의 레벨을 정리합니다. 중계·촬영·조명까지 직접 총괄해 봤기 때문에 소스가 어떤 상태인지 먼저 압니다.</p>
-          <span class="ev">근거 · <b>스트릿 삼일 파이터</b> 4:58 · <b>스포츠 페스티벌</b></span>
+          <p>여러 대의 촬영본을 교차 편집하고, 현장음·마이크 소리·음악의 레벨을 정리합니다. 촬영·조명·중계 현장을 직접 겪어 봤기 때문에 소스가 어떤 상태로 들어오는지 먼저 압니다.</p>
+          <span class="ev">근거 · <b>스트릿 삼일 파이터</b> 4:58 · <b>해오름제 풀버전</b> 2:05:55 · <b>스포츠 페스티벌</b></span>
         </div>
         <div class="skill">
           <span class="num">04</span>
-          <h3>책임감 있는 납기</h3>
-          <p>방송반 18기 기장으로 팀 일정과 업로드 마감을 관리했습니다. 9편 모두 마감 안에 올라갔고, 수정 요청이 오면 다음 날 바로 반영하는 방식으로 일해 왔습니다.</p>
-          <span class="ev">근거 · <b>SBS 방송반 18기 기장</b> · 업로드 9편</span>
+          <h3>롱폼 서사 · 감정 설계</h3>
+          <p>졸업영상·다큐처럼 5분 이상 호흡을 끌고 가는 편집. 오래 모은 사진과 영상을 한 곡의 가사에 맞춰 배치하고, 후반으로 갈수록 인터뷰와 여백을 늘려 감정을 쌓습니다.</p>
+          <span class="ev">근거 · <b>한 페이지가 될 수 있게</b> 7:11 · <b>기억: 4383일</b> · <b>졸업식</b> 4:40</span>
         </div>
         <div class="skill">
           <span class="num">05</span>
@@ -689,7 +812,7 @@
           <span class="num">06</span>
           <h3>촬영 · 드론 운용</h3>
           <p>무인기를 직접 운용해 항공 앵글을 찍고, 그 소스를 편집까지 이어서 다룹니다. 촬영자가 편집자라서 필요한 앵글을 미리 확보해 둡니다.</p>
-          <span class="ev">근거 · <b>무인기 항공 촬영</b> · 방송반 중계 촬영</span>
+          <span class="ev">근거 · <b>무인기 항공 촬영</b> · <b>교육감 방문 현장 취재</b></span>
         </div>
       </div>
     </div>
@@ -711,11 +834,11 @@
           <h3>지원 요약</h3>
           <p class="psub">이 페이지 한 장으로 정리했습니다.</p>
           <ul class="why">
-            <li><span class="ck"><svg viewBox="0 0 24 24"><path d="M9.6 17.2L4.4 12l1.6-1.6 3.6 3.6 8.4-8.4L19.6 7z"/></svg></span><span><b>쇼츠 호흡에 맞는 편집</b> — 20초 이하 숏폼 4편, 그중 한 편은 채널 최고 조회수를 기록했습니다.</span></li>
-            <li><span class="ck"><svg viewBox="0 0 24 24"><path d="M9.6 17.2L4.4 12l1.6-1.6 3.6 3.6 8.4-8.4L19.6 7z"/></svg></span><span><b>롱폼·리캡도 가능</b> — 졸업식·스포츠 페스티벌·다큐까지 3~5분 서사형 편집 경험.</span></li>
-            <li><span class="ck"><svg viewBox="0 0 24 24"><path d="M9.6 17.2L4.4 12l1.6-1.6 3.6 3.6 8.4-8.4L19.6 7z"/></svg></span><span><b>촬영부터 이해하는 편집자</b> — 방송반 기장으로 촬영·음향·중계를 직접 운영해 소스의 한계를 미리 알고 대응합니다.</span></li>
-            <li><span class="ck"><svg viewBox="0 0 24 24"><path d="M9.6 17.2L4.4 12l1.6-1.6 3.6 3.6 8.4-8.4L19.6 7z"/></svg></span><span><b>토킹헤드·홍보 영상도 가능</b> — 인터뷰 자막 중심의 홍보영상과 모션 그래픽 타이틀까지 직접 디자인합니다.</span></li>
-            <li><span class="ck"><svg viewBox="0 0 24 24"><path d="M9.6 17.2L4.4 12l1.6-1.6 3.6 3.6 8.4-8.4L19.6 7z"/></svg></span><span><b>팀을 관리해 본 경험</b> — 18기 기장으로 인원·일정·납기를 관리했습니다.</span></li>
+            <li><span class="ck"><svg viewBox="0 0 24 24"><path d="M9.6 17.2L4.4 12l1.6-1.6 3.6 3.6 8.4-8.4L19.6 7z"/></svg></span><span><b>쇼츠 호흡에 맞는 편집</b> — 20초 이하 숏폼 3편, 그중 한 편은 쇼츠 최고 조회수 6,219를 기록했습니다.</span></li>
+            <li><span class="ck"><svg viewBox="0 0 24 24"><path d="M9.6 17.2L4.4 12l1.6-1.6 3.6 3.6 8.4-8.4L19.6 7z"/></svg></span><span><b>롱폼·리캡도 가능</b> — 졸업식·졸업영상·스포츠 페스티벌부터 2시간 해오름제 풀버전 통편집까지.</span></li>
+            <li><span class="ck"><svg viewBox="0 0 24 24"><path d="M9.6 17.2L4.4 12l1.6-1.6 3.6 3.6 8.4-8.4L19.6 7z"/></svg></span><span><b>촬영을 이해하는 편집자</b> — 촬영·음향·중계 현장을 직접 겪어 소스의 한계를 미리 알고 대응합니다.</span></li>
+            <li><span class="ck"><svg viewBox="0 0 24 24"><path d="M9.6 17.2L4.4 12l1.6-1.6 3.6 3.6 8.4-8.4L19.6 7z"/></svg></span><span><b>토킹헤드·홍보·모션 그래픽</b> — 인터뷰 자막 중심 홍보영상과 모션 그래픽 타이틀을 직접 디자인합니다.</span></li>
+            <li><span class="ck"><svg viewBox="0 0 24 24"><path d="M9.6 17.2L4.4 12l1.6-1.6 3.6 3.6 8.4-8.4L19.6 7z"/></svg></span><span><b>마감을 지키는 작업 방식</b> — 업로드 일정에 맞춰 편집본을 먼저 올리고, 수정 요청은 다음 날 바로 반영합니다.</span></li>
           </ul>
           <div class="avail">
             <span class="ttl">일정 · 병역</span>
@@ -734,8 +857,8 @@
             </div>
             <div class="crow">
               <span class="ic"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2z" opacity=".25"/><path d="M2.6 5.6L12 12.9l9.4-7.3.9 1.3L12 15 1.7 6.9z"/></svg></span>
-              <span class="txt"><span class="k">EMAIL</span><a class="v" href="mailto:samil.h.s.sbs@gmail.com">samil.h.s.sbs@gmail.com</a></span>
-              <button class="copy" data-copy="samil.h.s.sbs@gmail.com" type="button">복사</button>
+              <span class="txt"><span class="k">EMAIL</span><a class="v" href="mailto:jaehyeok5510@naver.com">jaehyeok5510@naver.com</a></span>
+              <button class="copy" data-copy="jaehyeok5510@naver.com" type="button">복사</button>
             </div>
             <div class="crow">
               <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 1 10 10 9.9 9.9 0 0 1-3 7.1V22l-3-1.7A10 10 0 1 1 12 2zm0 2a8 8 0 1 0 4.4 14.7l.6-.4 1.6.9v-1.8l.4-.4A8 8 0 0 0 12 4z" opacity=".55"/><path d="M8 8.4l5 4-5 4v-1.9l3-2.1-3-2.1z" opacity=".9"/></svg></span>
@@ -743,10 +866,10 @@
             </div>
           </div>
           <div class="cta-row">
-            <a class="btn btn-primary" href="mailto:samil.h.s.sbs@gmail.com?subject=%5B%EB%82%9C%EC%9F%81%EC%9D%B4%EC%84%B1%ED%98%84%20%ED%8E%B8%EC%A7%91%EC%9E%90%20%EC%A7%80%EC%9B%90%5D%20%ED%99%A9%EC%9E%AC%ED%98%81">메일 보내기</a>
+            <a class="btn btn-primary" href="mailto:jaehyeok5510@naver.com?subject=%5B%EB%82%9C%EC%9F%81%EC%9D%B4%EC%84%B1%ED%98%84%20%ED%8E%B8%EC%A7%91%EC%9E%90%20%EC%A7%80%EC%9B%90%5D%20%ED%99%A9%EC%9E%AC%ED%98%81">메일 보내기</a>
             <a class="btn btn-ghost" href="tel:+821055855718">전화하기</a>
           </div>
-          <p class="fine">본 페이지에 소개한 영상은 삼일고등학교 SBS 방송반 채널에 업로드된 작업물이며, 저작권은 해당 채널에 있습니다.</p>
+          <p class="fine">본 페이지에 소개한 영상은 삼일고등학교 공식 유튜브 채널(SBS 방송반)에 업로드된 작업물이며, 저작권은 해당 채널에 있습니다. 인스타그램 릴스는 @samil_sbs 계정의 공개 게시물로, 재생 수는 Instagram 표시값입니다.</p>
         </div>
       </div>
     </div>
