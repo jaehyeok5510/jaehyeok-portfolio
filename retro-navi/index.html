@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="레트로 내비">
-<title>레트로 내비 · 실제 지도 GPS (아이나비SE / 아틀란3D 스타일)</title>
+<title>레트로 내비 · 실제 지도 GPS</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <style>
 :root {
@@ -16,28 +16,28 @@
   --safe-r: env(safe-area-inset-right, 0px);
 
   --bg: #101216;
-  --panel: rgba(18, 20, 26, 0.92);
+  --panel: rgba(18, 20, 26, 0.93);
   --panel-solid: #14161c;
-  --border: rgba(255, 255, 255, 0.16);
+  --border: rgba(255, 255, 255, 0.18);
   --text: #f8fafc;
-  --muted: #b0b8c5;
+  --muted: #b8c2d1;
   --accent: #e1262c;
   --accent-2: #ff7a18;
   --route: #ff2d55;
-  --tilt: 48deg;
+  --tilt: 46deg;
 }
 
 body.theme-atlan {
   --bg: #07152e;
-  --panel: rgba(8, 27, 60, 0.92);
+  --panel: rgba(8, 27, 60, 0.93);
   --panel-solid: #0a2048;
-  --border: rgba(110, 188, 255, 0.34);
+  --border: rgba(110, 188, 255, 0.36);
   --text: #f0f7ff;
-  --muted: #9bc0e8;
+  --muted: #a6c9ee;
   --accent: #1d9bf0;
   --accent-2: #38e54d;
-  --route: #38e54d;
-  --tilt: 52deg;
+  --route: #22c55e;
+  --tilt: 50deg;
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -51,15 +51,8 @@ html, body {
   font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
 }
 
-button, input {
-  font-family: inherit;
-  color: inherit;
-}
-
-button {
-  border: none; background: none; cursor: pointer; padding: 0;
-  touch-action: manipulation;
-}
+button, input { font-family: inherit; color: inherit; }
+button { border: none; background: none; cursor: pointer; padding: 0; touch-action: manipulation; }
 button:active { transform: scale(0.96); }
 
 #app {
@@ -73,51 +66,45 @@ button:active { transform: scale(0.96); }
 /* Real Map Container with CSS 3D Perspective */
 #viewport {
   position: relative;
-  flex: 1;
-  width: 100%;
-  min-height: 0;
+  flex: 1; width: 100%; min-height: 0;
   overflow: hidden;
-  perspective: 900px;
+  perspective: 920px;
   background: var(--bg);
 }
 
 #map-stage {
   position: absolute;
-  inset: -45% -25% -20% -25%;
-  transform-origin: 50% 68%;
+  inset: -42% -22% -16% -22%;
+  transform-origin: 50% 66%;
   transition: transform 0.35s ease;
 }
+#map-stage.mode-3d { transform: rotateX(var(--tilt)) scale(1.06); }
+#map-stage.mode-2d { inset: 0; transform: none; }
 
-#map-stage.mode-3d {
-  transform: rotateX(var(--tilt)) scale(1.06);
+#map { width: 100%; height: 100%; background: #141820; }
+
+/* Dark retro night filter for OSM tiles in i-navi SE mode */
+body.theme-inavi .leaflet-tile-pane {
+  filter: invert(93%) hue-rotate(180deg) brightness(0.92) contrast(1.1) saturate(0.85);
 }
-
-#map-stage.mode-2d {
-  inset: 0;
-  transform: none;
-}
-
-#map {
-  width: 100%; height: 100%;
-  background: #141820;
+body.theme-atlan .leaflet-tile-pane {
+  filter: saturate(1.18) contrast(1.06) brightness(0.96);
 }
 
 .leaflet-control-attribution {
   font-size: 9px !important;
-  background: rgba(0,0,0,0.5) !important;
-  color: #ccc !important;
+  background: rgba(0,0,0,0.55) !important;
+  color: #e2e8f0 !important;
 }
 .leaflet-control-attribution a { color: #93c5fd !important; }
 
 /* Fixed Car Marker Overlay */
 #car-marker {
   position: absolute;
-  left: 50%;
-  top: 66%;
-  width: 44px; height: 44px;
-  margin-left: -22px; margin-top: -22px;
-  pointer-events: none;
-  z-index: 450;
+  left: 50%; top: 64%;
+  width: 48px; height: 48px;
+  margin-left: -24px; margin-top: -24px;
+  pointer-events: none; z-index: 450;
   display: flex; align-items: center; justify-content: center;
   transition: top 0.3s ease;
 }
@@ -125,18 +112,22 @@ button:active { transform: scale(0.96); }
 
 .car-glow {
   position: absolute; inset: 0; border-radius: 50%;
-  background: rgba(225, 38, 44, 0.28);
+  background: rgba(225, 38, 44, 0.32);
+  box-shadow: 0 0 18px rgba(225, 38, 44, 0.45);
 }
-body.theme-atlan .car-glow { background: rgba(56, 189, 248, 0.3); }
+body.theme-atlan .car-glow {
+  background: rgba(56, 189, 248, 0.34);
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.5);
+}
 
 /* Horizon fog for 3D mode */
 #horizon-fog {
-  position: absolute; top: 0; left: 0; right: 0; height: 28%;
-  background: linear-gradient(180deg, rgba(10,12,18,0.88) 0%, rgba(10,12,18,0) 100%);
+  position: absolute; top: 0; left: 0; right: 0; height: 24%;
+  background: linear-gradient(180deg, rgba(10,12,18,0.85) 0%, rgba(10,12,18,0) 100%);
   pointer-events: none; z-index: 420;
 }
 body.theme-atlan #horizon-fog {
-  background: linear-gradient(180deg, rgba(6,24,58,0.88) 0%, rgba(6,24,58,0) 100%);
+  background: linear-gradient(180deg, rgba(8,29,68,0.82) 0%, rgba(8,29,68,0) 100%);
 }
 #viewport.is-2d #horizon-fog { display: none; }
 
@@ -156,7 +147,6 @@ body.theme-atlan #horizon-fog {
   min-width: 0; max-width: 62%;
   box-shadow: 0 6px 18px rgba(0,0,0,0.45);
 }
-
 .tbt-icon {
   width: 42px; height: 42px; border-radius: 9px;
   background: var(--accent);
@@ -170,7 +160,6 @@ body.theme-atlan .tbt-icon { background: linear-gradient(180deg, #32a8ff, #0c62d
 #tbt-road { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
 
 #top-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
-
 .switch-row {
   display: flex; background: var(--panel); border: 1.5px solid var(--border);
   border-radius: 10px; padding: 3px; gap: 2px;
@@ -194,10 +183,10 @@ body.theme-atlan .tbt-icon { background: linear-gradient(180deg, #32a8ff, #0c62d
   left: calc(12px + var(--safe-l));
   bottom: calc(12px + var(--safe-b) + 78px);
   background: var(--panel); border: 1.5px solid var(--border);
-  border-radius: 12px; padding: 6px 12px; min-width: 78px; text-align: center;
+  border-radius: 12px; padding: 6px 12px; min-width: 80px; text-align: center;
   z-index: 500;
 }
-#speed-val { font-size: 30px; font-weight: 900; line-height: 1.05; color: var(--accent-2); font-variant-numeric: tabular-nums; }
+#speed-val { font-size: 32px; font-weight: 900; line-height: 1.05; color: var(--accent-2); font-variant-numeric: tabular-nums; }
 #speed-unit { font-size: 10px; color: var(--muted); font-weight: 700; }
 
 /* Right buttons */
@@ -236,24 +225,77 @@ body.theme-atlan .tbt-icon { background: linear-gradient(180deg, #32a8ff, #0c62d
 .b-btn.primary { background: var(--accent); border-color: transparent; }
 .b-btn.active { outline: 2px solid #38e54d; outline-offset: -2px; }
 
-/* Search & Media Modal */
+/* Intro Overlay (High-polish Original Retro Animation + User Custom Video/Audio Slot) */
+#intro-overlay {
+  position: fixed; inset: 0; z-index: 1000;
+  background: #08090d;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 20px; text-align: center; overflow: hidden;
+}
+#intro-overlay.hidden { display: none; }
+#intro-canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none;
+}
+#intro-video {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; display: none; background: #000; z-index: 1;
+}
+.intro-inner {
+  position: relative; z-index: 3;
+  background: rgba(10, 12, 18, 0.72);
+  border: 1.5px solid rgba(255,255,255,0.22);
+  border-radius: 18px; padding: 22px 26px; max-width: 520px; width: 100%;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.6);
+}
+.intro-brand {
+  display: flex; align-items: baseline; justify-content: center; gap: 8px;
+  font-size: 34px; font-weight: 900; letter-spacing: 0.4px; margin-bottom: 6px;
+}
+.intro-brand span.tag {
+  color: #ff3b3f; font-style: italic; font-size: 36px;
+}
+.intro-sub { font-size: 13px; color: #cbd5e1; margin-bottom: 16px; line-height: 1.45; }
+
+.atlan-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px;
+}
+.atlan-card {
+  background: rgba(18, 52, 112, 0.65);
+  border: 1.5px solid rgba(120, 190, 255, 0.35);
+  border-radius: 12px; padding: 10px 6px;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+}
+.atlan-card strong { font-size: 13px; color: #fff; }
+.atlan-card small { font-size: 10px; color: #a5c9f5; }
+
+.intro-actions { display: flex; flex-direction: column; gap: 8px; }
+.intro-go {
+  min-height: 46px; border-radius: 12px; background: #e1262c;
+  font-size: 15px; font-weight: 800; color: #fff;
+  box-shadow: 0 6px 20px rgba(225, 38, 44, 0.42);
+}
+.intro-media {
+  min-height: 40px; border-radius: 10px;
+  background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22);
+  font-size: 12px; font-weight: 700;
+}
+
+/* Modals */
 .modal {
-  position: fixed; inset: 0; z-index: 900;
-  background: rgba(0,0,0,0.72);
-  display: none; align-items: center; justify-content: center;
-  padding: 20px;
+  position: fixed; inset: 0; z-index: 1100;
+  background: rgba(0,0,0,0.74);
+  display: none; align-items: center; justify-content: center; padding: 20px;
 }
 .modal.open { display: flex; }
-
 .modal-box {
   width: 100%; max-width: 440px;
   background: #141923; border: 1.5px solid rgba(255,255,255,0.2);
-  border-radius: 16px; padding: 18px;
-  max-height: 85vh; overflow-y: auto;
+  border-radius: 16px; padding: 18px; max-height: 85vh; overflow-y: auto;
 }
 .modal-box h3 { margin: 0 0 10px; font-size: 17px; }
 .modal-box p { margin: 0 0 12px; font-size: 13px; color: #b7c4d6; line-height: 1.45; }
-
 .search-row { display: flex; gap: 8px; margin-bottom: 10px; }
 .search-row input {
   flex: 1; min-height: 44px; border-radius: 10px;
@@ -287,38 +329,6 @@ body.theme-atlan .tbt-icon { background: linear-gradient(180deg, #32a8ff, #0c62d
   color: #fca5a5; font-weight: 700; font-size: 13px; margin-bottom: 8px;
 }
 
-/* Custom Intro Overlay */
-#intro-overlay {
-  position: fixed; inset: 0; z-index: 1000;
-  background: #05070c;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  padding: 20px; text-align: center;
-}
-#intro-overlay.hidden { display: none; }
-#intro-video {
-  position: absolute; inset: 0; width: 100%; height: 100%;
-  object-fit: cover; display: none; background: #000;
-}
-.intro-inner {
-  position: relative; z-index: 2;
-  background: rgba(8, 12, 22, 0.72);
-  border: 1.5px solid rgba(255,255,255,0.22);
-  border-radius: 18px; padding: 20px 24px; max-width: 440px; width: 100%;
-  backdrop-filter: blur(8px);
-}
-.intro-title { font-size: 26px; font-weight: 900; margin-bottom: 6px; }
-.intro-sub { font-size: 13px; color: #c8d5e8; margin-bottom: 16px; line-height: 1.45; }
-.intro-actions { display: flex; flex-direction: column; gap: 8px; }
-.intro-go {
-  min-height: 46px; border-radius: 12px; background: var(--accent);
-  font-size: 15px; font-weight: 800; color: #fff;
-}
-.intro-media {
-  min-height: 42px; border-radius: 10px;
-  background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
-  font-size: 13px; font-weight: 700;
-}
-
 #toast {
   position: absolute; left: 50%; transform: translateX(-50%);
   bottom: calc(140px + var(--safe-b)); z-index: 800;
@@ -340,8 +350,8 @@ body.theme-atlan .tbt-icon { background: linear-gradient(180deg, #32a8ff, #0c62d
 
     <div id="car-marker">
       <div class="car-glow"></div>
-      <svg viewBox="0 0 36 36" width="32" height="32" style="position:relative; z-index:2;">
-        <path d="M18 3 L30 30 L18 23 L6 30 Z" fill="#ff3b3f" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>
+      <svg viewBox="0 0 36 36" width="34" height="34" style="position:relative; z-index:2;">
+        <path d="M18 3 L30 30 L18 23 L6 30 Z" fill="#ff3b3f" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/>
       </svg>
     </div>
 
@@ -358,12 +368,12 @@ body.theme-atlan .tbt-icon { background: linear-gradient(180deg, #32a8ff, #0c62d
 
       <div id="top-right">
         <div class="switch-row">
-          <button class="sw-btn active" id="btn-inavi">아이나비SE</button>
-          <button class="sw-btn" id="btn-atlan">아틀란3D</button>
+          <button class="sw-btn active" id="btn-inavi">다크 스타일</button>
+          <button class="sw-btn" id="btn-atlan">블루 3D</button>
         </div>
         <div class="mini-tools">
-          <button class="tool-btn" id="btn-media">인트로/사운드</button>
-          <button class="tool-btn" id="btn-replay">다시보기</button>
+          <button class="tool-btn" id="btn-media">영상/음원</button>
+          <button class="tool-btn" id="btn-replay">인트로</button>
         </div>
       </div>
     </div>
@@ -384,8 +394,8 @@ body.theme-atlan .tbt-icon { background: linear-gradient(180deg, #32a8ff, #0c62d
 
   <div id="bottom-bar">
     <div class="dest-wrap">
-      <div id="dest-title">수원역 → 삼일고 (기본 경로)</div>
-      <div id="dest-sub">검색 또는 GPS로 실제 경로 안내</div>
+      <div id="dest-title">수원역 → 삼일고</div>
+      <div id="dest-sub">경로 계산 중...</div>
     </div>
     <div class="bar-btns">
       <button class="b-btn" id="btn-search">검색</button>
@@ -395,19 +405,39 @@ body.theme-atlan .tbt-icon { background: linear-gradient(180deg, #32a8ff, #0c62d
   </div>
 </div>
 
-<!-- Intro Overlay (Supports User's Own Video & Audio stored in IndexedDB) -->
+<!-- Intro Overlay -->
 <div id="intro-overlay">
-  <video id="intro-video" playsinline muted></video>
+  <canvas id="intro-canvas"></canvas>
+  <video id="intro-video" playsinline></video>
   <audio id="intro-audio"></audio>
   <div class="intro-inner">
-    <div class="intro-title">레트로 내비게이션</div>
+    <div class="intro-brand"><span>레트로 내비</span><span class="tag">SE</span></div>
     <div class="intro-sub">
-      실제 도로 지도(OpenStreetMap)와 GPS/경로 안내를 지원합니다.<br>
-      직접 소장한 인트로 영상·부팅 음원을 올리면 매번 그대로 재생됩니다.
+      2000년대 거치형 내비 감성의 실제 도로 GPS · 오리지널 부팅 사운드 포함<br>
+      아래 모드 버튼으로 바로 부팅하거나, 소장 중인 영상·음원을 올릴 수 있어요.
     </div>
+
+    <div class="atlan-grid">
+      <button class="atlan-card" data-start="inavi-3d">
+        <svg width="36" height="36" viewBox="0 0 60 60"><circle cx="30" cy="30" r="22" fill="none" stroke="#ff5e3a" stroke-width="6"/><circle cx="30" cy="30" r="9" fill="#facc15"/></svg>
+        <strong>다크 야간</strong>
+        <small>2.5D/3D 뷰</small>
+      </button>
+      <button class="atlan-card" data-start="atlan-3d">
+        <svg width="36" height="36" viewBox="0 0 60 60"><polygon points="30,6 52,19 30,32 8,19" fill="#bae6fd"/><polygon points="8,19 30,32 30,54 8,41" fill="#0ea5e9"/><polygon points="52,19 30,32 30,54 52,41" fill="#0369a1"/></svg>
+        <strong>블루 3D</strong>
+        <small>원근 입체 뷰</small>
+      </button>
+      <button class="atlan-card" data-start="atlan-2d">
+        <svg width="36" height="36" viewBox="0 0 60 60"><rect x="10" y="14" width="30" height="26" rx="4" fill="#38bdf8" opacity="0.5"/><rect x="20" y="22" width="30" height="26" rx="4" fill="#2563eb" opacity="0.88" stroke="#dbeafe" stroke-width="1.5"/></svg>
+        <strong>클래식 2D</strong>
+        <small>평면 도로 뷰</small>
+      </button>
+    </div>
+
     <div class="intro-actions">
-      <button class="intro-go" id="btn-enter">부팅 및 지도 시작</button>
-      <button class="intro-media" id="btn-open-media-intro">내 인트로 영상·음원 등록</button>
+      <button class="intro-go" id="btn-enter">부팅 사운드와 함께 시작</button>
+      <button class="intro-media" id="btn-open-media-intro">내 인트로 영상·음원 직접 등록</button>
     </div>
   </div>
 </div>
@@ -416,7 +446,7 @@ body.theme-atlan .tbt-icon { background: linear-gradient(180deg, #32a8ff, #0c62d
 <div id="search-modal" class="modal">
   <div class="modal-box">
     <h3>목적지 검색 (실제 도로 경로)</h3>
-    <p>OpenStreetMap + OSRM으로 현재 위치(또는 수원역)에서 실제 경로를 그립니다.</p>
+    <p>OpenStreetMap + OSRM으로 실제 도로 경로를 계산합니다.</p>
     <div class="search-row">
       <input type="text" id="search-input" placeholder="예: 광교호수공원, 수원역, 강남역">
       <button id="btn-do-search">검색</button>
@@ -430,7 +460,7 @@ body.theme-atlan .tbt-icon { background: linear-gradient(180deg, #32a8ff, #0c62d
 <div id="media-modal" class="modal">
   <div class="modal-box">
     <h3>내 인트로 영상 · 효과음 등록</h3>
-    <p>선택한 파일은 외부 서버로 전송되지 않고 이 아이폰 브라우저(IndexedDB) 안에만 저장됩니다.</p>
+    <p>선택한 파일은 외부로 전송되지 않고 이 기기 브라우저(IndexedDB) 안에만 저장됩니다.</p>
     <div class="slot-card">
       <label for="file-video">부팅 인트로 영상 (.mp4 / .mov / .webm)</label>
       <input type="file" id="file-video" accept="video/*">
@@ -449,7 +479,131 @@ body.theme-atlan .tbt-icon { background: linear-gradient(180deg, #32a8ff, #0c62d
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>
 (() => {
-  // --- IndexedDB helper for custom video/audio ---
+  // --- Rich Original Retro Synth Boot Music (Web Audio API) ---
+  let audioCtx = null;
+  function playOriginalBootMusic(style = "inavi") {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!audioCtx) audioCtx = new AC();
+    if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+
+    const now = audioCtx.currentTime;
+    const master = audioCtx.createGain();
+    master.gain.setValueAtTime(0.28, now);
+    master.connect(audioCtx.destination);
+
+    // Warm synth pad chord
+    const chords = style === "inavi"
+      ? [261.63, 329.63, 392.00, 493.88] // Cmaj7
+      : [293.66, 369.99, 440.00, 554.37]; // Dmaj7
+
+    chords.forEach((freq) => {
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      const f = audioCtx.createBiquadFilter();
+      o.type = "sawtooth";
+      o.frequency.setValueAtTime(freq, now);
+      f.type = "lowpass";
+      f.frequency.setValueAtTime(650, now);
+      f.frequency.exponentialRampToValueAtTime(1600, now + 0.9);
+      f.frequency.exponentialRampToValueAtTime(520, now + 2.2);
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.exponentialRampToValueAtTime(0.06, now + 0.18);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 2.3);
+      o.connect(f); f.connect(g); g.connect(master);
+      o.start(now); o.stop(now + 2.35);
+    });
+
+    // Crisp retro GPS arpeggio melody
+    const arp = style === "inavi"
+      ? [523.25, 659.25, 783.99, 987.77, 1046.5, 987.77, 1318.5]
+      : [440, 554.37, 659.25, 880, 1108.73, 1318.5];
+
+    arp.forEach((freq, i) => {
+      const t = now + 0.08 + i * 0.11;
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.type = "triangle";
+      o.frequency.setValueAtTime(freq, t);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.22, t + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.34);
+      o.connect(g); g.connect(master);
+      o.start(t); o.stop(t + 0.36);
+    });
+
+    // Voice welcome prompt via Korean TTS (supported natively on iOS Safari!)
+    try {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(
+          style === "inavi"
+            ? "GPS가 연결되었습니다. 안전 운전하세요."
+            : "경로 안내를 시작합니다."
+        );
+        u.lang = "ko-KR";
+        u.rate = 1.05;
+        setTimeout(() => window.speechSynthesis.speak(u), 900);
+      }
+    } catch {}
+  }
+
+  // --- Animated 2000s Pop-Art Intro Canvas ---
+  const ic = document.getElementById("intro-canvas");
+  const ictx = ic.getContext("2d");
+  const orbs = Array.from({ length: 24 }, (_, i) => ({
+    x: Math.random(), y: Math.random(),
+    r: 18 + Math.random() * 88,
+    vx: (Math.random() - 0.5) * 0.0008,
+    vy: (Math.random() - 0.5) * 0.0008,
+    col: ["#ff3b3f","#ff9f1c","#38bdf8","#ec4899","#facc15","#8b5cf6"][i % 6],
+    stroke: i % 2 === 0,
+  }));
+  function drawIntro(t) {
+    if (document.getElementById("intro-overlay").classList.contains("hidden")) {
+      requestAnimationFrame(drawIntro);
+      return;
+    }
+    const w = ic.width = window.innerWidth;
+    const h = ic.height = window.innerHeight;
+    const bg = ictx.createRadialGradient(w * 0.5, h * 0.4, 20, w * 0.5, h * 0.5, Math.max(w, h) * 0.75);
+    bg.addColorStop(0, "#241422");
+    bg.addColorStop(0.55, "#111018");
+    bg.addColorStop(1, "#06070a");
+    ictx.fillStyle = bg;
+    ictx.fillRect(0, 0, w, h);
+
+    // Sweeping ribbon lines
+    for (let k = 0; k < 3; k++) {
+      ictx.beginPath();
+      ictx.strokeStyle = ["#ff5e3a55", "#38bdf844", "#facc1540"][k];
+      ictx.lineWidth = 14 - k * 3;
+      for (let x = 0; x <= w; x += 24) {
+        const y = h * (0.45 + k * 0.08) + Math.sin(x * 0.006 + t * 0.0016 + k) * 58;
+        x === 0 ? ictx.moveTo(x, y) : ictx.lineTo(x, y);
+      }
+      ictx.stroke();
+    }
+
+    orbs.forEach(o => {
+      o.x = (o.x + o.vx + 1) % 1;
+      o.y = (o.y + o.vy + 1) % 1;
+      ictx.beginPath();
+      ictx.arc(o.x * w, o.y * h, o.r, 0, Math.PI * 2);
+      if (o.stroke) {
+        ictx.strokeStyle = o.col + "66";
+        ictx.lineWidth = 6;
+        ictx.stroke();
+      } else {
+        ictx.fillStyle = o.col + "33";
+        ictx.fill();
+      }
+    });
+    requestAnimationFrame(drawIntro);
+  }
+  requestAnimationFrame(drawIntro);
+
+  // --- IndexedDB custom media ---
   const DB_NAME = "retro_navi_media_v1";
   const STORE = "files";
   function openDB() {
@@ -460,22 +614,21 @@ body.theme-atlan .tbt-icon { background: linear-gradient(180deg, #32a8ff, #0c62d
       req.onerror = () => rej(req.error);
     });
   }
-  async function saveBlob(key, blob) {
+  async function saveBlob(k, b) {
     const db = await openDB();
     return new Promise((res, rej) => {
       const tx = db.transaction(STORE, "readwrite");
-      tx.objectStore(STORE).put(blob, key);
-      tx.oncomplete = () => res();
-      tx.onerror = () => rej(tx.error);
+      tx.objectStore(STORE).put(b, k);
+      tx.oncomplete = res; tx.onerror = () => rej(tx.error);
     });
   }
-  async function getBlob(key) {
+  async function getBlob(k) {
     const db = await openDB();
     return new Promise((res, rej) => {
       const tx = db.transaction(STORE, "readonly");
-      const req = tx.objectStore(STORE).get(key);
-      req.onsuccess = () => res(req.result || null);
-      req.onerror = () => rej(req.error);
+      const r = tx.objectStore(STORE).get(k);
+      r.onsuccess = () => res(r.result || null);
+      r.onerror = () => rej(r.error);
     });
   }
   async function clearBlobs() {
@@ -483,8 +636,7 @@ body.theme-atlan .tbt-icon { background: linear-gradient(180deg, #32a8ff, #0c62d
     return new Promise((res, rej) => {
       const tx = db.transaction(STORE, "readwrite");
       tx.objectStore(STORE).clear();
-      tx.oncomplete = () => res();
-      tx.onerror = () => rej(tx.error);
+      tx.oncomplete = res; tx.onerror = () => rej(tx.error);
     });
   }
 
@@ -529,7 +681,7 @@ body.theme-atlan .tbt-icon { background: linear-gradient(180deg, #32a8ff, #0c62d
     tt = setTimeout(() => toastEl.classList.remove("show"), 2600);
   }
 
-  // --- Leaflet Real Map ---
+  // --- Real Map using OpenStreetMap standard tiles (NO API KEY NEEDED!) ---
   const SUWON_STN = [37.2660, 127.0016];
   const SAMIL_HIGH = [37.2896, 127.0185];
 
@@ -539,14 +691,10 @@ body.theme-atlan .tbt-icon { background: linear-gradient(180deg, #32a8ff, #0c62d
     zoom: 16,
   });
 
-  const tileDark = L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
-    attribution: '&copy; OpenStreetMap &copy; CARTO',
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    attribution: '&copy; OpenStreetMap contributors',
     maxZoom: 19,
-  });
-  const tileVoyager = L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-    attribution: '&copy; OpenStreetMap &copy; CARTO',
-    maxZoom: 19,
-  });
+  }).addTo(map);
 
   let theme = localStorage.getItem("rnw_theme") || "inavi";
   let mode3D = true;
@@ -562,15 +710,8 @@ body.theme-atlan .tbt-icon { background: linear-gradient(180deg, #32a8ff, #0c62d
     document.body.classList.toggle("theme-atlan", next === "atlan");
     document.getElementById("btn-inavi").classList.toggle("active", next === "inavi");
     document.getElementById("btn-atlan").classList.toggle("active", next === "atlan");
-    if (next === "inavi") {
-      if (map.hasLayer(tileVoyager)) map.removeLayer(tileVoyager);
-      tileDark.addTo(map);
-    } else {
-      if (map.hasLayer(tileDark)) map.removeLayer(tileDark);
-      tileVoyager.addTo(map);
-    }
     if (routeLayer) {
-      routeLayer.setStyle({ color: next === "inavi" ? "#ff2d55" : "#38e54d" });
+      routeLayer.setStyle({ color: next === "inavi" ? "#ff2d55" : "#22c55e" });
     }
   }
 
@@ -595,13 +736,12 @@ body.theme-atlan .tbt-icon { background: linear-gradient(180deg, #32a8ff, #0c62d
       if (routeLayer) map.removeLayer(routeLayer);
       if (destMarker) map.removeLayer(destMarker);
       routeLayer = L.polyline(routeCoords, {
-        color: theme === "inavi" ? "#ff2d55" : "#38e54d",
-        weight: 8, opacity: 0.92,
+        color: theme === "inavi" ? "#ff2d55" : "#22c55e",
+        weight: 8, opacity: 0.94,
       }).addTo(map);
       destMarker = L.circleMarker(to, {
         radius: 10, color: "#fff", fillColor: "#ef4444", fillOpacity: 1, weight: 3,
       }).addTo(map);
-
       const km = (rt.distance / 1000).toFixed(1);
       const mins = Math.max(1, Math.round(rt.duration / 60));
       document.getElementById("dest-title").textContent = label;
@@ -610,9 +750,8 @@ body.theme-atlan .tbt-icon { background: linear-gradient(180deg, #32a8ff, #0c62d
       document.getElementById("tbt-road").textContent = `${label} 방면`;
       map.panTo(from);
       simIdx = 0;
-      toast("실제 도로 경로 탐색 완료");
-    } catch (e) {
-      toast("경로 탐색 실패 (네트워크 확인)");
+    } catch {
+      toast("경로 탐색 실패");
     }
   }
 
@@ -620,51 +759,32 @@ body.theme-atlan .tbt-icon { background: linear-gradient(180deg, #32a8ff, #0c62d
   let simTimer = null, simIdx = 0;
   function toggleSim() {
     if (simTimer) {
-      clearInterval(simTimer);
-      simTimer = null;
+      clearInterval(simTimer); simTimer = null;
       document.getElementById("btn-sim").textContent = "모의주행";
       document.getElementById("speed-val").textContent = "0";
       return;
     }
-    if (!routeCoords.length) {
-      toast("먼저 경로를 불러오고 있어요");
-      return;
-    }
+    if (!routeCoords.length) { toast("경로를 먼저 불러오고 있어요"); return; }
     stopGps();
     document.getElementById("btn-sim").textContent = "정지";
     simTimer = setInterval(() => {
-      if (simIdx >= routeCoords.length) {
-        simIdx = 0;
-        toast("목적지 도착! 처음부터 다시 주행");
-      }
-      const pt = routeCoords[simIdx];
-      map.panTo(pt, { animate: true, duration: 0.25 });
+      if (simIdx >= routeCoords.length) { simIdx = 0; toast("목적지 도착! 다시 출발합니다"); }
+      map.panTo(routeCoords[simIdx], { animate: true, duration: 0.25 });
       document.getElementById("speed-val").textContent = String(42 + Math.floor(Math.sin(simIdx * 0.3) * 11 + 8));
-      const rem = routeCoords.length - simIdx;
-      document.getElementById("tbt-dist").textContent = `${Math.max(10, rem * 22)}m`;
-      simIdx += 1;
+      document.getElementById("tbt-dist").textContent = `${Math.max(10, (routeCoords.length - simIdx) * 22)}m`;
+      simIdx++;
     }, 350);
   }
 
   // --- GPS ---
   let gpsId = null;
   function stopGps() {
-    if (gpsId !== null && navigator.geolocation) {
-      navigator.geolocation.clearWatch(gpsId);
-      gpsId = null;
-    }
+    if (gpsId !== null && navigator.geolocation) { navigator.geolocation.clearWatch(gpsId); gpsId = null; }
     document.getElementById("btn-gps").classList.remove("active");
   }
   function toggleGps() {
-    if (gpsId !== null) {
-      stopGps();
-      toast("GPS 해제됨");
-      return;
-    }
-    if (!navigator.geolocation) {
-      toast("이 기기에서 GPS를 지원하지 않아요");
-      return;
-    }
+    if (gpsId !== null) { stopGps(); toast("GPS 해제됨"); return; }
+    if (!navigator.geolocation) { toast("GPS를 지원하지 않는 기기예요"); return; }
     if (simTimer) toggleSim();
     toast("위치 권한 확인 중...");
     gpsId = navigator.geolocation.watchPosition(
@@ -676,10 +796,7 @@ body.theme-atlan .tbt-icon { background: linear-gradient(180deg, #32a8ff, #0c62d
         document.getElementById("btn-gps").classList.add("active");
         document.getElementById("dest-sub").textContent = `실시간 GPS (${latitude.toFixed(4)}, ${longitude.toFixed(4)})`;
       },
-      () => {
-        stopGps();
-        toast("위치 권한이 거부되었어요");
-      },
+      () => { stopGps(); toast("위치 권한이 거부되었어요"); },
       { enableHighAccuracy: true, maximumAge: 2000 }
     );
   }
@@ -693,9 +810,13 @@ body.theme-atlan .tbt-icon { background: linear-gradient(180deg, #32a8ff, #0c62d
   document.getElementById("btn-sim").addEventListener("click", toggleSim);
   document.getElementById("btn-gps").addEventListener("click", toggleGps);
 
-  // Intro
   const introEl = document.getElementById("intro-overlay");
-  document.getElementById("btn-enter").addEventListener("click", () => {
+  function enterApp(selectedMode) {
+    if (selectedMode === "inavi-3d") { applyTheme("inavi"); mode3D = true; }
+    else if (selectedMode === "atlan-3d") { applyTheme("atlan"); mode3D = true; }
+    else if (selectedMode === "atlan-2d") { applyTheme("atlan"); mode3D = false; }
+    apply3D();
+
     if (introVideo.src) {
       introVideo.muted = false;
       introVideo.currentTime = 0;
@@ -704,20 +825,19 @@ body.theme-atlan .tbt-icon { background: linear-gradient(180deg, #32a8ff, #0c62d
     if (introAudio.src) {
       introAudio.currentTime = 0;
       introAudio.play().catch(() => {});
+    } else {
+      playOriginalBootMusic(theme);
     }
     introEl.classList.add("hidden");
-    setTimeout(() => map.invalidateSize(), 100);
+    setTimeout(() => map.invalidateSize(), 120);
+  }
+
+  document.getElementById("btn-enter").addEventListener("click", () => enterApp());
+  document.querySelectorAll(".atlan-card").forEach(c => {
+    c.addEventListener("click", () => enterApp(c.dataset.start));
   });
   document.getElementById("btn-replay").addEventListener("click", () => {
     introEl.classList.remove("hidden");
-    if (introVideo.src) {
-      introVideo.currentTime = 0;
-      introVideo.play().catch(() => {});
-    }
-    if (introAudio.src) {
-      introAudio.currentTime = 0;
-      introAudio.play().catch(() => {});
-    }
   });
 
   // Modals
@@ -729,40 +849,28 @@ body.theme-atlan .tbt-icon { background: linear-gradient(180deg, #32a8ff, #0c62d
   document.getElementById("btn-open-media-intro").addEventListener("click", () => mModal.classList.add("open"));
   document.getElementById("btn-close-media").addEventListener("click", () => mModal.classList.remove("open"));
 
-  // File uploads
+  // Custom uploads
   document.getElementById("file-video").addEventListener("change", async (e) => {
-    const f = e.target.files[0];
-    if (!f) return;
-    await saveBlob("video", f);
-    await refreshMedia();
-    toast("인트로 영상이 저장되었어요");
+    const f = e.target.files[0]; if (!f) return;
+    await saveBlob("video", f); await refreshMedia(); toast("인트로 영상이 저장되었어요");
   });
   document.getElementById("file-audio").addEventListener("change", async (e) => {
-    const f = e.target.files[0];
-    if (!f) return;
-    await saveBlob("audio", f);
-    await refreshMedia();
-    toast("부팅 음원이 저장되었어요");
+    const f = e.target.files[0]; if (!f) return;
+    await saveBlob("audio", f); await refreshMedia(); toast("부팅 음원이 저장되었어요");
   });
   document.getElementById("btn-clear-media").addEventListener("click", async () => {
-    await clearBlobs();
-    await refreshMedia();
-    toast("저장된 영상·음원을 지웠어요");
+    await clearBlobs(); await refreshMedia(); toast("저장된 영상·음원을 지웠어요");
   });
 
-  // Search via Nominatim
+  // Search
   document.getElementById("btn-do-search").addEventListener("click", async () => {
-    const q = document.getElementById("search-input").value.trim();
-    if (!q) return;
+    const q = document.getElementById("search-input").value.trim(); if (!q) return;
     const list = document.getElementById("search-results");
     list.innerHTML = `<div style="font-size:12px;color:#93c5fd;">검색 중...</div>`;
     try {
       const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=5&countrycodes=kr&q=${encodeURIComponent(q)}`);
       const items = await res.json();
-      if (!items.length) {
-        list.innerHTML = `<div style="font-size:12px;color:#fca5a5;">검색 결과가 없습니다.</div>`;
-        return;
-      }
+      if (!items.length) { list.innerHTML = `<div style="font-size:12px;color:#fca5a5;">검색 결과가 없습니다.</div>`; return; }
       list.innerHTML = "";
       items.forEach(it => {
         const b = document.createElement("button");
@@ -776,11 +884,10 @@ body.theme-atlan .tbt-icon { background: linear-gradient(180deg, #32a8ff, #0c62d
         list.appendChild(b);
       });
     } catch {
-      list.innerHTML = `<div style="font-size:12px;color:#fca5a5;">검색 요청에 실패했습니다.</div>`;
+      list.innerHTML = `<div style="font-size:12px;color:#fca5a5;">검색 요청 실패</div>`;
     }
   });
 
-  // Init
   applyTheme(theme);
   apply3D();
   refreshMedia();
