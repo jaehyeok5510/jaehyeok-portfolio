@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="레트로 내비">
+<title>레트로 내비 · 실제 지도 GPS (아이나비SE / 아틀란3D 스타일)</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<style>
+:root {
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+
+  --bg: #101216;
+  --panel: rgba(18, 20, 26, 0.92);
+  --panel-solid: #14161c;
+  --border: rgba(255, 255, 255, 0.16);
+  --text: #f8fafc;
+  --muted: #b0b8c5;
+  --accent: #e1262c;
+  --accent-2: #ff7a18;
+  --route: #ff2d55;
+  --tilt: 48deg;
+}
+
+body.theme-atlan {
+  --bg: #07152e;
+  --panel: rgba(8, 27, 60, 0.92);
+  --panel-solid: #0a2048;
+  --border: rgba(110, 188, 255, 0.34);
+  --text: #f0f7ff;
+  --muted: #9bc0e8;
+  --accent: #1d9bf0;
+  --accent-2: #38e54d;
+  --route: #38e54d;
+  --tilt: 52deg;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0; padding: 0;
+  width: 100%; height: 100%;
+  overflow: hidden;
+  background: #07080b;
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
+}
+
+button, input {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  border: none; background: none; cursor: pointer; padding: 0;
+  touch-action: manipulation;
+}
+button:active { transform: scale(0.96); }
+
+#app {
+  position: relative;
+  width: 100%; height: 100%;
+  display: flex; flex-direction: column;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+/* Real Map Container with CSS 3D Perspective */
+#viewport {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  overflow: hidden;
+  perspective: 900px;
+  background: var(--bg);
+}
+
+#map-stage {
+  position: absolute;
+  inset: -45% -25% -20% -25%;
+  transform-origin: 50% 68%;
+  transition: transform 0.35s ease;
+}
+
+#map-stage.mode-3d {
+  transform: rotateX(var(--tilt)) scale(1.06);
+}
+
+#map-stage.mode-2d {
+  inset: 0;
+  transform: none;
+}
+
+#map {
+  width: 100%; height: 100%;
+  background: #141820;
+}
+
+.leaflet-control-attribution {
+  font-size: 9px !important;
+  background: rgba(0,0,0,0.5) !important;
+  color: #ccc !important;
+}
+.leaflet-control-attribution a { color: #93c5fd !important; }
+
+/* Fixed Car Marker Overlay */
+#car-marker {
+  position: absolute;
+  left: 50%;
+  top: 66%;
+  width: 44px; height: 44px;
+  margin-left: -22px; margin-top: -22px;
+  pointer-events: none;
+  z-index: 450;
+  display: flex; align-items: center; justify-content: center;
+  transition: top 0.3s ease;
+}
+#viewport.is-2d #car-marker { top: 52%; }
+
+.car-glow {
+  position: absolute; inset: 0; border-radius: 50%;
+  background: rgba(225, 38, 44, 0.28);
+}
+body.theme-atlan .car-glow { background: rgba(56, 189, 248, 0.3); }
+
+/* Horizon fog for 3D mode */
+#horizon-fog {
+  position: absolute; top: 0; left: 0; right: 0; height: 28%;
+  background: linear-gradient(180deg, rgba(10,12,18,0.88) 0%, rgba(10,12,18,0) 100%);
+  pointer-events: none; z-index: 420;
+}
+body.theme-atlan #horizon-fog {
+  background: linear-gradient(180deg, rgba(6,24,58,0.88) 0%, rgba(6,24,58,0) 100%);
+}
+#viewport.is-2d #horizon-fog { display: none; }
+
+/* Top HUD */
+#top-hud {
+  position: absolute; top: 0; left: 0; right: 0;
+  padding: calc(10px + var(--safe-t)) calc(12px + var(--safe-r)) 0 calc(12px + var(--safe-l));
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
+  z-index: 500; pointer-events: none;
+}
+#top-hud > * { pointer-events: auto; }
+
+#tbt-card {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--panel); border: 1.5px solid var(--border);
+  border-radius: 12px; padding: 8px 12px;
+  min-width: 0; max-width: 62%;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+}
+
+.tbt-icon {
+  width: 42px; height: 42px; border-radius: 9px;
+  background: var(--accent);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+body.theme-atlan .tbt-icon { background: linear-gradient(180deg, #32a8ff, #0c62d0); }
+.tbt-icon svg { width: 26px; height: 26px; stroke: #fff; fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+
+.tbt-info { min-width: 0; }
+#tbt-dist { font-size: 21px; font-weight: 800; line-height: 1.05; }
+#tbt-road { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+
+#top-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+
+.switch-row {
+  display: flex; background: var(--panel); border: 1.5px solid var(--border);
+  border-radius: 10px; padding: 3px; gap: 2px;
+}
+.sw-btn {
+  min-height: 36px; padding: 0 9px; border-radius: 7px;
+  font-size: 12px; font-weight: 700; color: var(--muted); white-space: nowrap;
+}
+.sw-btn.active { background: var(--accent); color: #fff; }
+
+.mini-tools { display: flex; gap: 5px; }
+.tool-btn {
+  min-height: 34px; padding: 0 9px; border-radius: 8px;
+  background: var(--panel); border: 1px solid var(--border);
+  font-size: 11px; font-weight: 700;
+}
+
+/* Speed box */
+#speed-box {
+  position: absolute;
+  left: calc(12px + var(--safe-l));
+  bottom: calc(12px + var(--safe-b) + 78px);
+  background: var(--panel); border: 1.5px solid var(--border);
+  border-radius: 12px; padding: 6px 12px; min-width: 78px; text-align: center;
+  z-index: 500;
+}
+#speed-val { font-size: 30px; font-weight: 900; line-height: 1.05; color: var(--accent-2); font-variant-numeric: tabular-nums; }
+#speed-unit { font-size: 10px; color: var(--muted); font-weight: 700; }
+
+/* Right buttons */
+#right-col {
+  position: absolute;
+  right: calc(12px + var(--safe-r));
+  bottom: calc(12px + var(--safe-b) + 78px);
+  display: flex; flex-direction: column; gap: 6px;
+  z-index: 500;
+}
+.fab {
+  width: 44px; height: 44px; border-radius: 10px;
+  background: var(--panel); border: 1.5px solid var(--border);
+  font-size: 13px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* Bottom bar */
+#bottom-bar {
+  background: var(--panel-solid);
+  border-top: 2px solid var(--accent);
+  padding: 8px calc(10px + var(--safe-r)) calc(10px + var(--safe-b)) calc(10px + var(--safe-l));
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  z-index: 600;
+}
+.dest-wrap { min-width: 0; flex: 1; }
+#dest-title { font-size: 13px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#dest-sub { font-size: 11px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.bar-btns { display: flex; gap: 5px; flex-shrink: 0; }
+.b-btn {
+  min-height: 44px; padding: 0 10px; border-radius: 9px;
+  background: rgba(255,255,255,0.09); border: 1px solid var(--border);
+  font-size: 12px; font-weight: 700; white-space: nowrap;
+}
+.b-btn.primary { background: var(--accent); border-color: transparent; }
+.b-btn.active { outline: 2px solid #38e54d; outline-offset: -2px; }
+
+/* Search & Media Modal */
+.modal {
+  position: fixed; inset: 0; z-index: 900;
+  background: rgba(0,0,0,0.72);
+  display: none; align-items: center; justify-content: center;
+  padding: 20px;
+}
+.modal.open { display: flex; }
+
+.modal-box {
+  width: 100%; max-width: 440px;
+  background: #141923; border: 1.5px solid rgba(255,255,255,0.2);
+  border-radius: 16px; padding: 18px;
+  max-height: 85vh; overflow-y: auto;
+}
+.modal-box h3 { margin: 0 0 10px; font-size: 17px; }
+.modal-box p { margin: 0 0 12px; font-size: 13px; color: #b7c4d6; line-height: 1.45; }
+
+.search-row { display: flex; gap: 8px; margin-bottom: 10px; }
+.search-row input {
+  flex: 1; min-height: 44px; border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.22); background: #0c1017;
+  padding: 0 12px; font-size: 14px;
+}
+.search-row button {
+  min-height: 44px; padding: 0 14px; border-radius: 10px;
+  background: var(--accent); font-weight: 800; font-size: 13px;
+}
+.res-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+.res-item {
+  text-align: left; padding: 10px 12px; border-radius: 10px;
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+  font-size: 13px;
+}
+.slot-card {
+  border: 1px solid rgba(255,255,255,0.14); border-radius: 12px;
+  padding: 12px; margin-bottom: 10px; background: rgba(255,255,255,0.04);
+}
+.slot-card label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+.slot-card input[type=file] { width: 100%; font-size: 12px; }
+.slot-status { font-size: 11px; color: #7dd3fc; margin-top: 6px; }
+.close-btn {
+  width: 100%; min-height: 44px; border-radius: 10px;
+  background: rgba(255,255,255,0.12); font-weight: 700; font-size: 14px;
+}
+.danger-btn {
+  width: 100%; min-height: 40px; border-radius: 10px;
+  background: rgba(239,68,68,0.2); border: 1px solid rgba(239,68,68,0.45);
+  color: #fca5a5; font-weight: 700; font-size: 13px; margin-bottom: 8px;
+}
+
+/* Custom Intro Overlay */
+#intro-overlay {
+  position: fixed; inset: 0; z-index: 1000;
+  background: #05070c;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 20px; text-align: center;
+}
+#intro-overlay.hidden { display: none; }
+#intro-video {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; display: none; background: #000;
+}
+.intro-inner {
+  position: relative; z-index: 2;
+  background: rgba(8, 12, 22, 0.72);
+  border: 1.5px solid rgba(255,255,255,0.22);
+  border-radius: 18px; padding: 20px 24px; max-width: 440px; width: 100%;
+  backdrop-filter: blur(8px);
+}
+.intro-title { font-size: 26px; font-weight: 900; margin-bottom: 6px; }
+.intro-sub { font-size: 13px; color: #c8d5e8; margin-bottom: 16px; line-height: 1.45; }
+.intro-actions { display: flex; flex-direction: column; gap: 8px; }
+.intro-go {
+  min-height: 46px; border-radius: 12px; background: var(--accent);
+  font-size: 15px; font-weight: 800; color: #fff;
+}
+.intro-media {
+  min-height: 42px; border-radius: 10px;
+  background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
+  font-size: 13px; font-weight: 700;
+}
+
+#toast {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  bottom: calc(140px + var(--safe-b)); z-index: 800;
+  background: rgba(0,0,0,0.88); border: 1px solid rgba(255,255,255,0.2);
+  color: #fff; font-size: 12px; font-weight: 600; padding: 8px 13px; border-radius: 9px;
+  opacity: 0; pointer-events: none; transition: opacity 0.2s; white-space: nowrap;
+}
+#toast.show { opacity: 1; }
+</style>
+</head>
+<body class="theme-inavi">
+
+<div id="app">
+  <div id="viewport">
+    <div id="map-stage" class="mode-3d">
+      <div id="map"></div>
+    </div>
+    <div id="horizon-fog"></div>
+
+    <div id="car-marker">
+      <div class="car-glow"></div>
+      <svg viewBox="0 0 36 36" width="32" height="32" style="position:relative; z-index:2;">
+        <path d="M18 3 L30 30 L18 23 L6 30 Z" fill="#ff3b3f" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>
+      </svg>
+    </div>
+
+    <div id="top-hud">
+      <div id="tbt-card">
+        <div class="tbt-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+        </div>
+        <div class="tbt-info">
+          <div id="tbt-dist">준비</div>
+          <div id="tbt-road">실제 도로 지도 로드됨</div>
+        </div>
+      </div>
+
+      <div id="top-right">
+        <div class="switch-row">
+          <button class="sw-btn active" id="btn-inavi">아이나비SE</button>
+          <button class="sw-btn" id="btn-atlan">아틀란3D</button>
+        </div>
+        <div class="mini-tools">
+          <button class="tool-btn" id="btn-media">인트로/사운드</button>
+          <button class="tool-btn" id="btn-replay">다시보기</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="speed-box">
+      <div id="speed-val">0</div>
+      <div id="speed-unit">km/h</div>
+    </div>
+
+    <div id="right-col">
+      <button class="fab" id="btn-tilt">3D</button>
+      <button class="fab" id="btn-zin">＋</button>
+      <button class="fab" id="btn-zout">－</button>
+    </div>
+
+    <div id="toast"></div>
+  </div>
+
+  <div id="bottom-bar">
+    <div class="dest-wrap">
+      <div id="dest-title">수원역 → 삼일고 (기본 경로)</div>
+      <div id="dest-sub">검색 또는 GPS로 실제 경로 안내</div>
+    </div>
+    <div class="bar-btns">
+      <button class="b-btn" id="btn-search">검색</button>
+      <button class="b-btn primary" id="btn-sim">모의주행</button>
+      <button class="b-btn" id="btn-gps">GPS</button>
+    </div>
+  </div>
+</div>
+
+<!-- Intro Overlay (Supports User's Own Video & Audio stored in IndexedDB) -->
+<div id="intro-overlay">
+  <video id="intro-video" playsinline muted></video>
+  <audio id="intro-audio"></audio>
+  <div class="intro-inner">
+    <div class="intro-title">레트로 내비게이션</div>
+    <div class="intro-sub">
+      실제 도로 지도(OpenStreetMap)와 GPS/경로 안내를 지원합니다.<br>
+      직접 소장한 인트로 영상·부팅 음원을 올리면 매번 그대로 재생됩니다.
+    </div>
+    <div class="intro-actions">
+      <button class="intro-go" id="btn-enter">부팅 및 지도 시작</button>
+      <button class="intro-media" id="btn-open-media-intro">내 인트로 영상·음원 등록</button>
+    </div>
+  </div>
+</div>
+
+<!-- Search Modal -->
+<div id="search-modal" class="modal">
+  <div class="modal-box">
+    <h3>목적지 검색 (실제 도로 경로)</h3>
+    <p>OpenStreetMap + OSRM으로 현재 위치(또는 수원역)에서 실제 경로를 그립니다.</p>
+    <div class="search-row">
+      <input type="text" id="search-input" placeholder="예: 광교호수공원, 수원역, 강남역">
+      <button id="btn-do-search">검색</button>
+    </div>
+    <div class="res-list" id="search-results"></div>
+    <button class="close-btn" id="btn-close-search">닫기</button>
+  </div>
+</div>
+
+<!-- Media Custom Slot Modal -->
+<div id="media-modal" class="modal">
+  <div class="modal-box">
+    <h3>내 인트로 영상 · 효과음 등록</h3>
+    <p>선택한 파일은 외부 서버로 전송되지 않고 이 아이폰 브라우저(IndexedDB) 안에만 저장됩니다.</p>
+    <div class="slot-card">
+      <label for="file-video">부팅 인트로 영상 (.mp4 / .mov / .webm)</label>
+      <input type="file" id="file-video" accept="video/*">
+      <div class="slot-status" id="status-video">등록된 영상 없음</div>
+    </div>
+    <div class="slot-card">
+      <label for="file-audio">부팅 사운드 / 효과음 (.mp3 / .m4a / .wav)</label>
+      <input type="file" id="file-audio" accept="audio/*">
+      <div class="slot-status" id="status-audio">등록된 음원 없음</div>
+    </div>
+    <button class="danger-btn" id="btn-clear-media">저장된 영상·음원 지우기</button>
+    <button class="close-btn" id="btn-close-media">닫기</button>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+(() => {
+  // --- IndexedDB helper for custom video/audio ---
+  const DB_NAME = "retro_navi_media_v1";
+  const STORE = "files";
+  function openDB() {
+    return new Promise((res, rej) => {
+      const req = indexedDB.open(DB_NAME, 1);
+      req.onupgradeneeded = () => req.result.createObjectStore(STORE);
+      req.onsuccess = () => res(req.result);
+      req.onerror = () => rej(req.error);
+    });
+  }
+  async function saveBlob(key, blob) {
+    const db = await openDB();
+    return new Promise((res, rej) => {
+      const tx = db.transaction(STORE, "readwrite");
+      tx.objectStore(STORE).put(blob, key);
+      tx.oncomplete = () => res();
+      tx.onerror = () => rej(tx.error);
+    });
+  }
+  async function getBlob(key) {
+    const db = await openDB();
+    return new Promise((res, rej) => {
+      const tx = db.transaction(STORE, "readonly");
+      const req = tx.objectStore(STORE).get(key);
+      req.onsuccess = () => res(req.result || null);
+      req.onerror = () => rej(req.error);
+    });
+  }
+  async function clearBlobs() {
+    const db = await openDB();
+    return new Promise((res, rej) => {
+      const tx = db.transaction(STORE, "readwrite");
+      tx.objectStore(STORE).clear();
+      tx.oncomplete = () => res();
+      tx.onerror = () => rej(tx.error);
+    });
+  }
+
+  let videoURL = null, audioURL = null;
+  const introVideo = document.getElementById("intro-video");
+  const introAudio = document.getElementById("intro-audio");
+  const statusVideo = document.getElementById("status-video");
+  const statusAudio = document.getElementById("status-audio");
+
+  async function refreshMedia() {
+    const vb = await getBlob("video").catch(() => null);
+    const ab = await getBlob("audio").catch(() => null);
+    if (videoURL) URL.revokeObjectURL(videoURL);
+    if (audioURL) URL.revokeObjectURL(audioURL);
+    if (vb) {
+      videoURL = URL.createObjectURL(vb);
+      introVideo.src = videoURL;
+      introVideo.style.display = "block";
+      statusVideo.textContent = `저장됨 (${(vb.size/1024/1024).toFixed(1)}MB)`;
+    } else {
+      introVideo.removeAttribute("src");
+      introVideo.style.display = "none";
+      statusVideo.textContent = "등록된 영상 없음";
+    }
+    if (ab) {
+      audioURL = URL.createObjectURL(ab);
+      introAudio.src = audioURL;
+      statusAudio.textContent = `저장됨 (${(ab.size/1024/1024).toFixed(1)}MB)`;
+    } else {
+      introAudio.removeAttribute("src");
+      statusAudio.textContent = "등록된 음원 없음";
+    }
+  }
+
+  // --- Toast ---
+  const toastEl = document.getElementById("toast");
+  let tt = null;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(tt);
+    tt = setTimeout(() => toastEl.classList.remove("show"), 2600);
+  }
+
+  // --- Leaflet Real Map ---
+  const SUWON_STN = [37.2660, 127.0016];
+  const SAMIL_HIGH = [37.2896, 127.0185];
+
+  const map = L.map("map", {
+    zoomControl: false,
+    center: SUWON_STN,
+    zoom: 16,
+  });
+
+  const tileDark = L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
+    attribution: '&copy; OpenStreetMap &copy; CARTO',
+    maxZoom: 19,
+  });
+  const tileVoyager = L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+    attribution: '&copy; OpenStreetMap &copy; CARTO',
+    maxZoom: 19,
+  });
+
+  let theme = localStorage.getItem("rnw_theme") || "inavi";
+  let mode3D = true;
+  let routeCoords = [];
+  let routeLayer = null;
+  let destMarker = null;
+  let currentStart = [...SUWON_STN];
+
+  function applyTheme(next) {
+    theme = next;
+    localStorage.setItem("rnw_theme", next);
+    document.body.classList.toggle("theme-inavi", next === "inavi");
+    document.body.classList.toggle("theme-atlan", next === "atlan");
+    document.getElementById("btn-inavi").classList.toggle("active", next === "inavi");
+    document.getElementById("btn-atlan").classList.toggle("active", next === "atlan");
+    if (next === "inavi") {
+      if (map.hasLayer(tileVoyager)) map.removeLayer(tileVoyager);
+      tileDark.addTo(map);
+    } else {
+      if (map.hasLayer(tileDark)) map.removeLayer(tileDark);
+      tileVoyager.addTo(map);
+    }
+    if (routeLayer) {
+      routeLayer.setStyle({ color: next === "inavi" ? "#ff2d55" : "#38e54d" });
+    }
+  }
+
+  function apply3D() {
+    const stage = document.getElementById("map-stage");
+    const vp = document.getElementById("viewport");
+    stage.classList.toggle("mode-3d", mode3D);
+    stage.classList.toggle("mode-2d", !mode3D);
+    vp.classList.toggle("is-2d", !mode3D);
+    document.getElementById("btn-tilt").textContent = mode3D ? "3D" : "2D";
+    setTimeout(() => map.invalidateSize(), 360);
+  }
+
+  async function calcRoute(from, to, label) {
+    try {
+      const url = `https://router.project-osrm.org/route/v1/driving/${from[1]},${from[0]};${to[1]},${to[0]}?overview=full&geometries=geojson`;
+      const res = await fetch(url);
+      const data = await res.json();
+      if (!data.routes || !data.routes.length) throw new Error("경로 없음");
+      const rt = data.routes[0];
+      routeCoords = rt.geometry.coordinates.map(c => [c[1], c[0]]);
+      if (routeLayer) map.removeLayer(routeLayer);
+      if (destMarker) map.removeLayer(destMarker);
+      routeLayer = L.polyline(routeCoords, {
+        color: theme === "inavi" ? "#ff2d55" : "#38e54d",
+        weight: 8, opacity: 0.92,
+      }).addTo(map);
+      destMarker = L.circleMarker(to, {
+        radius: 10, color: "#fff", fillColor: "#ef4444", fillOpacity: 1, weight: 3,
+      }).addTo(map);
+
+      const km = (rt.distance / 1000).toFixed(1);
+      const mins = Math.max(1, Math.round(rt.duration / 60));
+      document.getElementById("dest-title").textContent = label;
+      document.getElementById("dest-sub").textContent = `${km}km · 예상 약 ${mins}분`;
+      document.getElementById("tbt-dist").textContent = `${km}km`;
+      document.getElementById("tbt-road").textContent = `${label} 방면`;
+      map.panTo(from);
+      simIdx = 0;
+      toast("실제 도로 경로 탐색 완료");
+    } catch (e) {
+      toast("경로 탐색 실패 (네트워크 확인)");
+    }
+  }
+
+  // --- Simulation ---
+  let simTimer = null, simIdx = 0;
+  function toggleSim() {
+    if (simTimer) {
+      clearInterval(simTimer);
+      simTimer = null;
+      document.getElementById("btn-sim").textContent = "모의주행";
+      document.getElementById("speed-val").textContent = "0";
+      return;
+    }
+    if (!routeCoords.length) {
+      toast("먼저 경로를 불러오고 있어요");
+      return;
+    }
+    stopGps();
+    document.getElementById("btn-sim").textContent = "정지";
+    simTimer = setInterval(() => {
+      if (simIdx >= routeCoords.length) {
+        simIdx = 0;
+        toast("목적지 도착! 처음부터 다시 주행");
+      }
+      const pt = routeCoords[simIdx];
+      map.panTo(pt, { animate: true, duration: 0.25 });
+      document.getElementById("speed-val").textContent = String(42 + Math.floor(Math.sin(simIdx * 0.3) * 11 + 8));
+      const rem = routeCoords.length - simIdx;
+      document.getElementById("tbt-dist").textContent = `${Math.max(10, rem * 22)}m`;
+      simIdx += 1;
+    }, 350);
+  }
+
+  // --- GPS ---
+  let gpsId = null;
+  function stopGps() {
+    if (gpsId !== null && navigator.geolocation) {
+      navigator.geolocation.clearWatch(gpsId);
+      gpsId = null;
+    }
+    document.getElementById("btn-gps").classList.remove("active");
+  }
+  function toggleGps() {
+    if (gpsId !== null) {
+      stopGps();
+      toast("GPS 해제됨");
+      return;
+    }
+    if (!navigator.geolocation) {
+      toast("이 기기에서 GPS를 지원하지 않아요");
+      return;
+    }
+    if (simTimer) toggleSim();
+    toast("위치 권한 확인 중...");
+    gpsId = navigator.geolocation.watchPosition(
+      (pos) => {
+        const { latitude, longitude, speed } = pos.coords;
+        currentStart = [latitude, longitude];
+        map.panTo(currentStart);
+        document.getElementById("speed-val").textContent = speed && speed > 0 ? String(Math.round(speed * 3.6)) : "0";
+        document.getElementById("btn-gps").classList.add("active");
+        document.getElementById("dest-sub").textContent = `실시간 GPS (${latitude.toFixed(4)}, ${longitude.toFixed(4)})`;
+      },
+      () => {
+        stopGps();
+        toast("위치 권한이 거부되었어요");
+      },
+      { enableHighAccuracy: true, maximumAge: 2000 }
+    );
+  }
+
+  // --- Events ---
+  document.getElementById("btn-inavi").addEventListener("click", () => applyTheme("inavi"));
+  document.getElementById("btn-atlan").addEventListener("click", () => applyTheme("atlan"));
+  document.getElementById("btn-tilt").addEventListener("click", () => { mode3D = !mode3D; apply3D(); });
+  document.getElementById("btn-zin").addEventListener("click", () => map.zoomIn());
+  document.getElementById("btn-zout").addEventListener("click", () => map.zoomOut());
+  document.getElementById("btn-sim").addEventListener("click", toggleSim);
+  document.getElementById("btn-gps").addEventListener("click", toggleGps);
+
+  // Intro
+  const introEl = document.getElementById("intro-overlay");
+  document.getElementById("btn-enter").addEventListener("click", () => {
+    if (introVideo.src) {
+      introVideo.muted = false;
+      introVideo.currentTime = 0;
+      introVideo.play().catch(() => {});
+    }
+    if (introAudio.src) {
+      introAudio.currentTime = 0;
+      introAudio.play().catch(() => {});
+    }
+    introEl.classList.add("hidden");
+    setTimeout(() => map.invalidateSize(), 100);
+  });
+  document.getElementById("btn-replay").addEventListener("click", () => {
+    introEl.classList.remove("hidden");
+    if (introVideo.src) {
+      introVideo.currentTime = 0;
+      introVideo.play().catch(() => {});
+    }
+    if (introAudio.src) {
+      introAudio.currentTime = 0;
+      introAudio.play().catch(() => {});
+    }
+  });
+
+  // Modals
+  const sModal = document.getElementById("search-modal");
+  const mModal = document.getElementById("media-modal");
+  document.getElementById("btn-search").addEventListener("click", () => sModal.classList.add("open"));
+  document.getElementById("btn-close-search").addEventListener("click", () => sModal.classList.remove("open"));
+  document.getElementById("btn-media").addEventListener("click", () => mModal.classList.add("open"));
+  document.getElementById("btn-open-media-intro").addEventListener("click", () => mModal.classList.add("open"));
+  document.getElementById("btn-close-media").addEventListener("click", () => mModal.classList.remove("open"));
+
+  // File uploads
+  document.getElementById("file-video").addEventListener("change", async (e) => {
+    const f = e.target.files[0];
+    if (!f) return;
+    await saveBlob("video", f);
+    await refreshMedia();
+    toast("인트로 영상이 저장되었어요");
+  });
+  document.getElementById("file-audio").addEventListener("change", async (e) => {
+    const f = e.target.files[0];
+    if (!f) return;
+    await saveBlob("audio", f);
+    await refreshMedia();
+    toast("부팅 음원이 저장되었어요");
+  });
+  document.getElementById("btn-clear-media").addEventListener("click", async () => {
+    await clearBlobs();
+    await refreshMedia();
+    toast("저장된 영상·음원을 지웠어요");
+  });
+
+  // Search via Nominatim
+  document.getElementById("btn-do-search").addEventListener("click", async () => {
+    const q = document.getElementById("search-input").value.trim();
+    if (!q) return;
+    const list = document.getElementById("search-results");
+    list.innerHTML = `<div style="font-size:12px;color:#93c5fd;">검색 중...</div>`;
+    try {
+      const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=5&countrycodes=kr&q=${encodeURIComponent(q)}`);
+      const items = await res.json();
+      if (!items.length) {
+        list.innerHTML = `<div style="font-size:12px;color:#fca5a5;">검색 결과가 없습니다.</div>`;
+        return;
+      }
+      list.innerHTML = "";
+      items.forEach(it => {
+        const b = document.createElement("button");
+        b.className = "res-item";
+        const shortName = it.display_name.split(",").slice(0, 3).join(", ");
+        b.textContent = shortName;
+        b.addEventListener("click", () => {
+          sModal.classList.remove("open");
+          calcRoute(currentStart, [parseFloat(it.lat), parseFloat(it.lon)], shortName);
+        });
+        list.appendChild(b);
+      });
+    } catch {
+      list.innerHTML = `<div style="font-size:12px;color:#fca5a5;">검색 요청에 실패했습니다.</div>`;
+    }
+  });
+
+  // Init
+  applyTheme(theme);
+  apply3D();
+  refreshMedia();
+  calcRoute(SUWON_STN, SAMIL_HIGH, "수원역 → 삼일고");
+})();
+</script>
+</body>
+</html>
